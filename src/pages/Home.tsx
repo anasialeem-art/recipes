@@ -1,4 +1,5 @@
 import { ChefHat, Plus, Search, Settings, X } from 'lucide-react'
+import { BackupReminder } from '../components/BackupReminder'
 import { Picture } from '../components/Picture'
 import { Surprise } from '../components/Surprise'
 import { Bdi, IconButton, TopBar } from '../components/ui'
@@ -19,6 +20,7 @@ export function Home() {
       </TopBar>
       <main className="space-y-4 px-4 pt-1 pb-6">
         <button type="button" onClick={() => navigate('/search')} className="press field flex min-h-13 items-center gap-3 text-muted"><Search size={21} />Search {dishes.length} dishes</button>
+        <BackupReminder />
         {cooking.map((s) => {
           const dish = dishMap.get(s.dishId)!
           return (

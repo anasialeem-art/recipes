@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { TabBar } from './components/TabBar'
 import { TimerStrip } from './components/Timers'
 import { UpdatePrompt } from './components/UpdatePrompt'
-import { NotFound, TopBar } from './components/ui'
+import { NotFound } from './components/ui'
 import { DataProvider } from './lib/data'
 import { savedScroll, useRoute } from './lib/router'
 import { useAlarm, useTimers } from './lib/timers'
@@ -13,6 +13,8 @@ import { EditorPage } from './pages/Editor'
 import { FinishPage } from './pages/Finish'
 import { Home } from './pages/Home'
 import { FavoritesPage, SearchPage } from './pages/Lists'
+import { ProgressPage } from './pages/Progress'
+import { SettingsPage } from './pages/Settings'
 
 interface Route { page: ReactNode; bar: boolean; cook?: boolean }
 
@@ -25,7 +27,8 @@ function resolve(full: string): Route {
     case '': return tab(<Home />)
     case 'search': return tab(<SearchPage />)
     case 'favorites': return tab(<FavoritesPage />)
-    case 'progress': return tab(<TopBar title="Progress" />)
+    case 'progress': return tab(<ProgressPage />)
+    case 'settings': return tab(<SettingsPage />)
     case 'group': return tab(<GroupPage id={id} />)
     case 'title': return tab(<TitlePage key={id} id={id} />)
     case 'dish': return tab(<DishPage id={id} servings={Number(query.get('servings')) || undefined} />)
