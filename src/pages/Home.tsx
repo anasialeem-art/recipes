@@ -1,13 +1,16 @@
-import { Plus, Search, Settings } from 'lucide-react'
+import { ChefHat, Plus, Search, Settings, X } from 'lucide-react'
 import { Picture } from '../components/Picture'
 import { Surprise } from '../components/Surprise'
-import { IconButton, TopBar } from '../components/ui'
+import { Bdi, IconButton, TopBar } from '../components/ui'
+import { currentStep, useSessions } from '../lib/cooking'
 import { useData } from '../lib/data'
+import { db } from '../lib/db'
 import { navigate } from '../lib/router'
 import { plural } from '../lib/util'
 
 export function Home() {
-  const { groups, titles, dishes } = useData()
+  const { groups, titles, dishes, dishMap } = useData()
+  const cooking = (useSessions() ?? []).filter((s) => dishMap.get(s.dishId)?.steps.length).sort((a, b) => b.updatedAt - a.updatedAt)
   return (
     <>
       <TopBar title="Recipes">
@@ -16,6 +19,18 @@ export function Home() {
       </TopBar>
       <main className="space-y-4 px-4 pt-1 pb-6">
         <button type="button" onClick={() => navigate('/search')} className="press field flex min-h-13 items-center gap-3 text-muted"><Search size={21} />Search {dishes.length} dishes</button>
+        {cooking.map((s) => {
+          const dish = dishMap.get(s.dishId)!
+          return (
+            <div key={s.dishId} className="flex items-center rounded-2xl bg-accent text-on-accent">
+              <button type="button" className="press flex min-h-16 min-w-0 flex-1 items-center gap-3 pl-4 text-left" onClick={() => navigate(`/cook/${s.dishId}`)}>
+                <ChefHat className="shrink-0" />
+                <span className="min-w-0"><span className="block text-sm">Continue at step {currentStep(s, dish) + 1} of {dish.steps.length}</span><span className="block truncate text-lg font-bold"><Bdi>{dish.name}</Bdi></span></span>
+              </button>
+              <IconButton label="Stop cooking this" onClick={() => db.cookSessions.delete(s.dishId)}><X size={21} /></IconButton>
+            </div>
+          )
+        })}
         <div className="grid grid-cols-2 gap-3">
           {groups.map((g) => {
             const own = new Set(titles.filter((t) => t.groupId === g.id).map((t) => t.id))

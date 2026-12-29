@@ -4,8 +4,11 @@ import { Picture } from '../components/Picture'
 import { IngredientList, LinkedRecipe, ServingsControl, StepText } from '../components/Recipe'
 import { Confirm } from '../components/Sheet'
 import { Stars } from '../components/Stars'
+import { StepTimer } from '../components/Timers'
 import { Bdi, Button, Chip, IconButton, NotFound } from '../components/ui'
+import { currentStep, useSessions } from '../lib/cooking'
 import { useData } from '../lib/data'
+import { db } from '../lib/db'
 import { updateDish } from '../lib/dishes'
 import { label } from '../lib/filters'
 import { hasRecipe, usedIn } from '../lib/links'
@@ -21,8 +24,9 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
   const { dishMap, dishes } = useData()
   const dish = dishMap.get(id)
   const [chosenServings, setServings] = useState<number | null>(servings ?? chosen.get(id) ?? null)
+  const session = useSessions()?.find((s) => s.dishId === id)
   if (!dish) return <NotFound />
-  const now = chosenServings ?? dish.baseServings
+  const now = chosenServings ?? session?.servings ?? dish.baseServings
   const setNow = (n: number) => { chosen.set(id, n); setServings(n) }
   const factor = factorFor(dish, now)
   const recipe = hasRecipe(dish)
@@ -96,6 +100,7 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft font-bold text-accent">{i + 1}</span>
                   <div className="min-w-0 flex-1 space-y-3 text-[17px] leading-relaxed">
                     <p><StepText text={s.text} ingredients={dish.ingredients} factor={factor} /></p>
+                    <StepTimer dish={dish} step={s} index={i} />
                   </div>
                 </li>
               ))}
@@ -125,8 +130,9 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
 
         {recipe && (
           <div className="sticky bottom-[calc(var(--bar-h,64px)+12px)] z-20 flex gap-2">
+            {session && dish.steps.length > 0 && <Button kind="plain" className="shadow-lg" onClick={() => db.cookSessions.delete(id)}>Start over</Button>}
             {dish.steps.length > 0
-              ? <Button className="flex-1 shadow-lg" onClick={() => navigate(`/cook/${id}?servings=${now}`)}><Play size={20} fill="currentColor" />Start cooking</Button>
+              ? <Button className="flex-1 px-3! shadow-lg" onClick={() => navigate(`/cook/${id}?servings=${now}`)}><Play size={20} fill="currentColor" />{session ? `Continue step ${currentStep(session, dish) + 1}` : 'Start cooking'}</Button>
               : <Button className="flex-1 shadow-lg" onClick={() => navigate(`/finish/${id}`)}><ChefHat size={21} />I cooked this</Button>}
           </div>
         )}

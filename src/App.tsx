@@ -1,16 +1,20 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { TabBar } from './components/TabBar'
+import { TimerStrip } from './components/Timers'
 import { UpdatePrompt } from './components/UpdatePrompt'
 import { NotFound, TopBar } from './components/ui'
 import { DataProvider } from './lib/data'
 import { savedScroll, useRoute } from './lib/router'
+import { useAlarm, useTimers } from './lib/timers'
 import { GroupPage, TitlePage } from './pages/Browse'
+import { CookPage } from './pages/Cook'
 import { DishPage } from './pages/DishPage'
 import { EditorPage } from './pages/Editor'
+import { FinishPage } from './pages/Finish'
 import { Home } from './pages/Home'
 import { FavoritesPage, SearchPage } from './pages/Lists'
 
-interface Route { page: ReactNode; bar: boolean }
+interface Route { page: ReactNode; bar: boolean; cook?: boolean }
 
 function resolve(full: string): Route {
   const [path, search] = full.split('?')
@@ -25,6 +29,8 @@ function resolve(full: string): Route {
     case 'group': return tab(<GroupPage id={id} />)
     case 'title': return tab(<TitlePage key={id} id={id} />)
     case 'dish': return tab(<DishPage id={id} servings={Number(query.get('servings')) || undefined} />)
+    case 'cook': return { page: <CookPage id={id} servings={Number(query.get('servings')) || undefined} />, bar: false, cook: true }
+    case 'finish': return { page: <FinishPage id={id} />, bar: false }
     case 'edit': return { page: <EditorPage id={id} toRecipe={query.has('recipe')} />, bar: false }
     case 'new': return { page: <EditorPage id={null} titleId={query.get('title') ?? undefined} name={query.get('name') ?? undefined} />, bar: false }
     default: return tab(<NotFound />)
@@ -33,7 +39,8 @@ function resolve(full: string): Route {
 
 function Shell() {
   const { path, key } = useRoute()
-  const { page, bar } = resolve(path)
+  const { page, bar, cook } = resolve(path)
+  useAlarm(useTimers())
   useLayoutEffect(() => { window.scrollTo(0, savedScroll(key)) }, [key])
   // Floating buttons sit just above whatever the bottom bar holds right now.
   const bottom = useRef<HTMLDivElement>(null)
@@ -46,7 +53,7 @@ function Shell() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <div key={path} className="flex-1">{page}</div>
-      <div ref={bottom} className="sticky bottom-0 z-40">{bar && <TabBar path={path.split('?')[0]} />}</div>
+      <div ref={bottom} className="sticky bottom-0 z-40">{!cook && <TimerStrip safe={!bar} />}{bar && <TabBar path={path.split('?')[0]} />}</div>
     </div>
   )
 }
