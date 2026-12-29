@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Classes are collected from the app only. Otherwise the design skills in .claude would add theirs. */
+@import "tailwindcss" source(".");
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Gray page, white blocks. Every group of dishes has its own color, and everything inside it uses that one:
