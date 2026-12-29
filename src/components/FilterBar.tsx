@@ -28,7 +28,7 @@ export function FilterBar({ dishes, filters, onChange }: { dishes: Dish[]; filte
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title="Filters" footer={
         <>
-          <Button kind="gray" disabled={!active} onClick={() => onChange({})}>Clear</Button>
+          <Button kind="soft" disabled={!active} onClick={() => onChange({})}>Clear</Button>
           <Button className="flex-1" onClick={() => setOpen(false)}>Show {plural(count, 'dish', 'dishes')}</Button>
         </>
       }>

@@ -47,7 +47,7 @@ function FinishFormView({ dish, initial }: { dish: Dish; initial: FinishForm }) 
     <>
       <TopBar title="Finish cooking" backTo={`/dish/${dish.id}`} />
       <main className="space-y-7 px-4 pt-3 pb-[calc(24px+env(safe-area-inset-bottom))]">
-        <p className="px-4 text-head font-bold break-words"><Bdi>{dish.name}</Bdi></p>
+        <p className="px-1 text-section font-bold break-words"><Bdi>{dish.name}</Bdi></p>
         <Group title="How was it?"><div className="px-3 py-2"><StarPicker value={form.rating} onChange={(rating) => set({ rating })} /></div></Group>
         <Group>
           <Field stack text="Note for next time"><textarea dir="auto" className="input min-h-18" value={form.note} onChange={(e) => set({ note: e.target.value })} /></Field>

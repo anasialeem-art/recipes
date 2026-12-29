@@ -30,11 +30,11 @@ export function SearchPage() {
         </div>
       </header>
       <main className="pb-8">
-        {results.length > 0 && <><p className="px-8 pt-2 pb-2 text-sub text-muted" role="status">{plural(results.length, 'dish', 'dishes')}</p><DishList dishes={results} /></>}
+        {results.length > 0 && <><p className="px-5 pt-2 pb-2 text-sub text-muted" role="status">{plural(results.length, 'dish', 'dishes')}</p><DishList dishes={results} mixed /></>}
         {query.trim() && !results.length && (
           <Empty title="Nothing found">
             <p>No dish matches <Bdi>{query.trim()}</Bdi>.</p>
-            <Button kind="gray" className="mt-5" onClick={() => navigate(`/new?name=${encodeURIComponent(query.trim())}`)}>Add it as a new dish</Button>
+            <Button kind="soft" className="mt-5" onClick={() => navigate(`/new?name=${encodeURIComponent(query.trim())}`)}>Add it as a new dish</Button>
           </Empty>
         )}
         {!query.trim() && <Empty title="Find a dish">Arabic dishes also show up when you type their name in Latin letters, like koshari.</Empty>}
@@ -50,7 +50,7 @@ export function FavoritesPage() {
     <>
       <TopBar title="Favorites" large />
       <main className="pt-1 pb-8">
-        {favorites.length ? <DishList dishes={favorites} /> : <Empty title="No favorites yet">Tap the heart on a dish to keep it here.</Empty>}
+        {favorites.length ? <DishList dishes={favorites} mixed hearts={false} /> : <Empty title="No favorites yet">Tap the heart on a dish to keep it here.</Empty>}
       </main>
     </>
   )

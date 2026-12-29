@@ -16,7 +16,7 @@ export function DishPicker({ open, onClose, dish, onPick }: { open: boolean; onC
   return (
     <Sheet open={open} onClose={onClose} title="Link a recipe">
       <label className="search"><Search size={18} className="shrink-0 text-muted" /><input autoFocus dir="auto" className="input" placeholder="Search dishes" aria-label="Search dishes to link" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
-      <ul className="list mt-4 h-[55dvh] overflow-y-auto!">
+      <ul className="card rows mt-4 h-[55dvh] overflow-y-auto!">
         {found.filter((d) => d.id !== dish.id).map((d) => {
           const why = linked.has(d.id) ? 'Already linked' : wouldBeCircular(dishMap, dish.id, d.id) ? 'Already uses this dish' : null
           return (

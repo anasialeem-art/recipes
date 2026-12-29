@@ -36,10 +36,10 @@ export function TextButton({ className = '', ...p }: ButtonHTMLAttributes<HTMLBu
   return <button type="button" className={`tap-text min-h-12 shrink-0 px-3 text-accent ${className}`} {...p} />
 }
 
-type Kind = 'primary' | 'gray' | 'danger'
+type Kind = 'primary' | 'soft' | 'danger'
 const KINDS: Record<Kind, string> = {
   primary: 'bg-accent-fill text-on-accent',
-  gray: 'bg-fill text-accent',
+  soft: 'bg-soft text-accent',
   danger: 'bg-fill text-danger',
 }
 export function Button({ kind = 'primary', className = '', ...p }: { kind?: Kind } & ButtonHTMLAttributes<HTMLButtonElement>) {
@@ -71,8 +71,8 @@ export function Switch({ label, on, onChange }: { label: string; on: boolean; on
 export function Group({ title, note, id, children }: { title?: ReactNode; note?: ReactNode; id?: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-16">
-      {title && <h2 className="px-4 pb-2 text-title font-semibold">{title}</h2>}
-      <div className="list">{children}</div>
+      {title && <h2 className="px-1 pb-2 text-section font-bold">{title}</h2>}
+      <div className="card rows">{children}</div>
       {note && <p className="px-4 pt-2 text-note text-muted">{note}</p>}
     </section>
   )

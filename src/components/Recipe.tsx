@@ -1,10 +1,11 @@
-import { ChevronDown, Minus, Plus } from 'lucide-react'
+import { ChevronDown, Minus, Plus, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useData } from '../lib/data'
 import { groupBySection, linkedIngredients, linkedServings } from '../lib/links'
 import { navigate } from '../lib/router'
 import { factorFor, formatAmount, formatServings, MULTIPLIERS, parseStep } from '../lib/scaling'
 import type { Component, Dish, Ingredient } from '../lib/types'
+import { Head } from './Blocks'
 import { ActionRow, Bdi, Segmented } from './ui'
 
 const servingsText = (n: number) => `${formatServings(n)} ${n === 1 ? 'serving' : 'servings'}`
@@ -12,13 +13,13 @@ const servingsText = (n: number) => `${formatServings(n)} ${n === 1 ? 'serving' 
 export function ServingsControl({ base, value, onChange }: { base: number; value: number; onChange: (n: number) => void }) {
   const step = 'tap-text grid h-11 w-13 place-items-center disabled:opacity-30'
   return (
-    <div className="space-y-1 rounded-xl bg-surface p-3 pt-2">
-      <div className="flex items-center pl-1">
-        <p className="flex-1">Servings</p>
-        <output aria-label="Servings" className="min-w-12 pr-4 text-right text-title font-semibold tabular-nums">{formatServings(value)}</output>
-        <div className="flex items-center rounded-[10px] bg-fill">
+    <div className="space-y-1 rounded-2xl bg-surface p-3">
+      <div className="flex items-end pl-1">
+        <div className="flex-1"><Head icon={<Users size={17} strokeWidth={2.4} aria-hidden />}>Servings</Head>
+        <output aria-label="Servings" className="block pt-1 text-number font-bold tabular-nums">{formatServings(value)}</output></div>
+        <div className="flex items-center rounded-[10px] bg-soft text-accent">
           <button type="button" aria-label="Fewer servings" className={step} disabled={value <= 1} onClick={() => onChange(Math.max(1, Math.ceil(value) - 1))}><Minus size={20} /></button>
-          <span className="h-5 w-px bg-line" />
+          <span className="h-5 w-px bg-current opacity-25" />
           <button type="button" aria-label="More servings" className={step} onClick={() => onChange(Math.floor(value) + 1)}><Plus size={20} /></button>
         </div>
       </div>
@@ -36,11 +37,11 @@ export function IngredientList({ dishId, ingredients, factor, checked, onToggle 
   dishId: string; ingredients: Ingredient[]; factor: number; checked?: string[]; onToggle?: (key: string) => void
 }) {
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       {groupBySection(ingredients).map(({ section, items }, n) => (
-        <div key={n}>
-          {section && <h3 className="px-4 pb-1.5 text-sub font-semibold text-muted"><Bdi>{section}</Bdi></h3>}
-          <ul className="list">
+        <div key={n} className="card">
+          {section && <h3 className="head px-4 pt-3"><Bdi>{section}</Bdi></h3>}
+          <ul className="rows">
             {items.map((i) => {
               const key = checkKey(dishId, i)
               const done = checked?.includes(key)
@@ -75,7 +76,7 @@ export function StepText({ text, ingredients, factor }: { text: string; ingredie
         if ('text' in p) return p.text
         if (!('ingredient' in p)) return <span key={i} className="text-danger">(removed ingredient)</span>
         const amount = formatAmount(p.ingredient.amount, p.ingredient.unit, factor)
-        return <bdi key={i} className="font-semibold">{amount && <><span className="whitespace-nowrap">{amount}</span> </>}{p.ingredient.name}</bdi>
+        return <bdi key={i} className="font-semibold text-accent">{amount && <><span className="whitespace-nowrap">{amount}</span> </>}{p.ingredient.name}</bdi>
       })}
     </bdi>
   )
@@ -93,7 +94,7 @@ export function LinkedRecipe({ link, parent, parentServings, checked, onToggle }
   const items = linkedIngredients(link, dish)
   return (
     <div className="space-y-4" data-linked={dish.id}>
-      <div className="list">
+      <div className="card rows">
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="row">
           <span className="min-w-0 flex-1">
             <span className="block break-words"><Bdi>{dish.name}</Bdi></span>

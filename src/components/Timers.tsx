@@ -23,7 +23,7 @@ export function TimerStrip({ safe }: { safe?: boolean }) {
             <div key={t.id} data-timer={t.id} className={`flex min-w-38 flex-1 items-center rounded-xl ${done ? 'bg-danger-fill text-white' : 'bg-fill'}`}>
               <button type="button" onClick={() => setOpen(true)} className="tap-text min-h-12 min-w-0 flex-1 px-3 py-1 text-left">
                 <span className="block font-semibold whitespace-nowrap tabular-nums">{done ? formatAgo(-left) : formatLeft(left)}</span>
-                <span className={`block truncate text-caption ${done ? '' : 'text-muted'}`}>{t.label}, <Bdi>{t.dishName}</Bdi></span>
+                <span className="block truncate text-caption">{t.label}, <Bdi>{t.dishName}</Bdi></span>
               </button>
               {done && <button type="button" aria-label="Dismiss timer" className="tap-text grid size-12 shrink-0 place-items-center" onClick={() => removeTimer(t.id)}><X size={20} strokeWidth={2.6} /></button>}
             </div>
@@ -35,7 +35,7 @@ export function TimerStrip({ safe }: { safe?: boolean }) {
           {timers.map((t) => {
             const left = t.endAt - now
             return (
-              <div key={t.id} className="rounded-xl bg-surface pb-1">
+              <div key={t.id} className="rounded-2xl bg-surface pb-1">
                 <button type="button" className="tap-text block w-full px-4 pt-3 text-left" onClick={() => navigate(`/dish/${t.dishId}`)}>
                   <span className={`block text-large font-semibold tabular-nums ${left <= 0 ? 'text-danger' : ''}`}>{left <= 0 ? formatAgo(-left) : formatLeft(left)}</span>
                   <span className="block">{t.label}, <Bdi>{t.dishName}</Bdi></span>
@@ -59,7 +59,7 @@ export function StepTimer({ dish, step, index }: { dish: Dish; step: Step; index
   const timer = useTimers().find((t) => t.id === timerId(dish.id, step.id))
   const now = useNow(!!timer)
   if (!step.timerMinutes) return null
-  if (!timer) return <Button kind="gray" className="min-h-11! rounded-full! px-4! text-sub" onClick={() => startTimer(dish, step, index)}>Start {formatMinutes(step.timerMinutes)} timer</Button>
+  if (!timer) return <Button kind="soft" className="min-h-11! rounded-full! px-4! text-sub" onClick={() => startTimer(dish, step, index)}>Start {formatMinutes(step.timerMinutes)} timer</Button>
   const left = timer.endAt - now
   return (
     <div className="space-y-2">

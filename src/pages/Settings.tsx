@@ -70,7 +70,7 @@ export function SettingsPage() {
         </Group>
 
         <section>
-          <h2 className="px-4 pb-2 text-title font-semibold">Look</h2>
+          <h2 className="px-1 pb-2 text-section font-bold">Look</h2>
           <Segmented<Theme> label="Look" options={[{ value: 'system', text: 'Auto' }, { value: 'light', text: 'Light' }, { value: 'dark', text: 'Dark' }]} value={theme} onChange={setTheme} />
         </section>
 
@@ -79,14 +79,14 @@ export function SettingsPage() {
 
       <Sheet open={!!preview} onClose={() => setPreview(null)} title="Replace everything?" footer={
         <>
-          <Button kind="gray" className="flex-1" onClick={() => setPreview(null)}>Cancel</Button>
+          <Button kind="soft" className="flex-1" onClick={() => setPreview(null)}>Cancel</Button>
           <Button className="flex-1 bg-danger-fill! text-white!" onClick={doImport}>Replace</Button>
         </>
       }>
         {preview && (
           <div className="space-y-4">
             <p className="px-4">This backup is from <strong className="font-semibold">{formatDate(localDate(new Date(preview.backup.exportedAt)))}</strong>. It replaces all data in the app.</p>
-            <div className="rounded-xl bg-surface px-4 py-1">
+            <div className="rounded-2xl bg-surface px-4 py-1">
               <table className="w-full text-left">
                 <thead className="text-note text-muted"><tr><th className="font-normal" /><th className="py-2 font-normal">Now</th><th className="font-normal">After import</th></tr></thead>
                 <tbody>
@@ -110,7 +110,7 @@ export function SettingsPage() {
 function Names({ title, names }: { title: string; names: string[] }) {
   if (!names.length) return null
   return (
-    <div className="rounded-xl bg-surface px-4 py-3">
+    <div className="rounded-2xl bg-surface px-4 py-3">
       <p className="font-semibold text-danger">{title}: {names.length}</p>
       <ul>{names.slice(0, 8).map((n, i) => <li key={i}><Bdi>{n}</Bdi></li>)}</ul>
       {names.length > 8 && <p>and {names.length - 8} more</p>}

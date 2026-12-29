@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
 export type Theme = 'system' | 'light' | 'dark'
 const KEY = 'recipes-theme'
@@ -16,7 +16,22 @@ export function storedTheme(): Theme {
 export function applyTheme(theme: Theme = storedTheme()) {
   const dark = theme === 'dark' || (theme === 'system' && query.matches)
   document.documentElement.classList.toggle('dark', dark)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#f2f2f7')
+  colorStatusBar()
+}
+
+/** The status bar of the phone takes the color at the top of the page. */
+function colorStatusBar() {
+  const wash = getComputedStyle(document.documentElement).getPropertyValue('--wash').trim()
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', wash)
+}
+
+/** Gives the page, and the sheets on top of it, the color of a group. */
+export function useGroupColor(group: string | undefined) {
+  useLayoutEffect(() => {
+    if (group) document.documentElement.dataset.group = group
+    else delete document.documentElement.dataset.group
+    colorStatusBar()
+  }, [group])
 }
 query.addEventListener('change', () => applyTheme())
 

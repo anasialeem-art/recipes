@@ -15,7 +15,7 @@ export function Surprise({ dishes, children }: { dishes: Dish[]; children: (roll
       {children(roll)}
       <Sheet open={!!pick} onClose={() => setPick(null)} title="How about this?" footer={
         <>
-          <Button kind="gray" className="flex-1" disabled={dishes.length < 2} onClick={roll}>Another one</Button>
+          <Button kind="soft" className="flex-1" disabled={dishes.length < 2} onClick={roll}>Another one</Button>
           <Button className="flex-1" onClick={() => navigate(`/dish/${pick!.id}`)}>Open</Button>
         </>
       }>

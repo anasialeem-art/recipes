@@ -1,18 +1,22 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Quiet system colors: gray page, white groups, one blue for everything that can be tapped. */
+/* Gray page, white blocks. Every group of dishes has its own color, and everything inside it uses that one:
+   --tint for icons and bars, --accent for text, --accent-fill behind white text, --wash at the top of the page.
+   Pages that belong to no group are blue. */
 :root {
   --bg: #f2f2f7;
   --surface: #ffffff;
   --fill: rgb(118 118 128 / 0.12);
   --line: rgb(60 60 67 / 0.2);
-  --bar: #f8f8fb;
   --text: #000000;
   --muted: #65656a;
   --faint: #b4b4ba;
-  --accent: #0060c7;
+  --tint: #007aff;
+  --accent: #005fc4;
   --accent-fill: #0066d6;
+  --wash: #dce9fd;
+  --soft: 13%;
   --on-accent: #ffffff;
   --thumb: #ffffff;
   --done: #1d7a34;
@@ -28,12 +32,14 @@
   --surface: #1c1c1e;
   --fill: rgb(118 118 128 / 0.26);
   --line: rgb(84 84 88 / 0.62);
-  --bar: #161617;
   --text: #ffffff;
   --muted: #a1a1a8;
   --faint: #5b5b60;
-  --accent: #4ba3ff;
+  --tint: #0a84ff;
+  --accent: #5cacff;
   --accent-fill: #0a6cdf;
+  --wash: #0c1c38;
+  --soft: 24%;
   --thumb: #636368;
   --done: #30d158;
   --gold: #ffb340;
@@ -43,8 +49,17 @@
   --on: #30d158;
   color-scheme: dark;
 }
+[data-group="basics"] { --tint: #ff9500; --accent: #a34c00; --accent-fill: #bf5200; --wash: #ffe9cf; }
+[data-group="proteins"] { --tint: #ff2d6b; --accent: #c4124f; --accent-fill: #d81b5c; --wash: #ffdee8; }
+[data-group="full-meals"] { --tint: #30b956; --accent: #18702e; --accent-fill: #1f8038; --wash: #d9f2de; }
+[data-group="extras"] { --tint: #1fb0ca; --accent: #086a7e; --accent-fill: #0c788d; --wash: #d2f0f6; }
+:is(.dark[data-group="basics"], .dark [data-group="basics"]) { --tint: #ff9f0a; --accent: #ffb454; --accent-fill: #b85000; --wash: #331d04; }
+:is(.dark[data-group="proteins"], .dark [data-group="proteins"]) { --tint: #ff375f; --accent: #ff85a4; --accent-fill: #d81b5c; --wash: #380d1c; }
+:is(.dark[data-group="full-meals"], .dark [data-group="full-meals"]) { --tint: #30d158; --accent: #55dc7a; --accent-fill: #1f8038; --wash: #0a2b14; }
+:is(.dark[data-group="extras"], .dark [data-group="extras"]) { --tint: #40c8e0; --accent: #66d6ea; --accent-fill: #0c788d; --wash: #06282f; }
+
 /* Sheets float above the page. In the dark they are lighter, so their groups are too. */
-.dark .elevated { --bg: #1c1c1e; --surface: #2c2c2e; --bar: #1c1c1e; }
+.dark .elevated { --bg: #1c1c1e; --surface: #2c2c2e; }
 
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -60,6 +75,8 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
+  --color-tint: var(--tint);
+  --color-soft: color-mix(in srgb, var(--tint) var(--soft), transparent);
   --color-accent: var(--accent);
   --color-accent-fill: var(--accent-fill);
   --color-on-accent: var(--on-accent);
@@ -85,9 +102,12 @@
   --text-title: 20px;
   --text-title--line-height: 26px;
   --text-title--letter-spacing: -0.017em;
-  --text-head: 26px;
-  --text-head--line-height: 32px;
-  --text-head--letter-spacing: -0.02em;
+  --text-section: 22px;
+  --text-section--line-height: 28px;
+  --text-section--letter-spacing: -0.02em;
+  --text-number: 30px;
+  --text-number--line-height: 34px;
+  --text-number--letter-spacing: -0.03em;
   --text-large: 34px;
   --text-large--line-height: 41px;
   --text-large--letter-spacing: -0.022em;
@@ -99,7 +119,7 @@
 @layer base {
   html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--bg); color: var(--text); caret-color: var(--accent); overscroll-behavior-y: none;
+    background: linear-gradient(var(--wash), var(--bg) 340px) no-repeat, var(--bg); color: var(--text); caret-color: var(--accent); overscroll-behavior-y: none;
     font: 400 17px/23px var(--font-sans); letter-spacing: -0.013em; font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
   }
   button, a, label { touch-action: manipulation; }
@@ -118,17 +138,20 @@
 }
 
 @layer components {
-  /* A group of rows. Hairlines start where the text starts. */
-  .list { overflow: hidden; border-radius: 12px; background: var(--surface); }
-  .list > * + * { background: linear-gradient(var(--line), var(--line)) no-repeat 16px 0 / 100% 0.5px; }
-  .lifted { position: relative; z-index: 10; border-radius: 12px; background: var(--surface) !important; box-shadow: 0 6px 24px rgb(0 0 0 / 0.2); }
+  .card { overflow: hidden; border-radius: 16px; background: var(--surface); }
+  /* Hairlines start where the text starts. */
+  .rows > * + * { background: linear-gradient(var(--line), var(--line)) no-repeat 16px 0 / 100% 0.5px; }
+  .lifted { position: relative; z-index: 10; border-radius: 16px; background: var(--surface) !important; box-shadow: 0 6px 24px rgb(0 0 0 / 0.2); }
+  /* The colored line on top of a block: what it is about. */
+  .head { display: flex; align-items: flex-start; gap: 6px; font-size: 15px; line-height: 20px; letter-spacing: -0.008em; font-weight: 600; color: var(--accent); }
+  .head > svg { flex-shrink: 0; margin-top: 1px; color: var(--tint); }
+  :is(button.card, button.tap-card) { text-align: left; transition: transform 0.16s var(--ease-out); }
+  :is(button.card, button.tap-card):active { transform: scale(0.98); }
   .row { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 12px; padding: 10px 16px; text-align: left; }
   :is(button, a, label).row { transition: background-color 0.25s ease; }
   :is(button, a, label.tap).row:active { background-color: var(--fill); transition-duration: 0s; }
 
-  /* Bars. Almost solid, because labels must stay readable over any text. */
-  .material { background: color-mix(in srgb, var(--bar) 96%, transparent); backdrop-filter: saturate(1.8) blur(20px); }
-  .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bar) 96%, transparent); backdrop-filter: saturate(1.8) blur(20px); box-shadow: 0 0.5px 0 var(--line); }
+  .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wash); box-shadow: 0 0.5px 0 var(--line); }
   @supports (animation-timeline: scroll()) {
     /* The bar appears once something scrolls under it, and the big title moves into it. */
     .bar::before { opacity: 0; animation: appear linear both; animation-timeline: scroll(root); animation-range: 0 16px; }
@@ -137,7 +160,7 @@
 
   .btn {
     display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 8px; padding: 0 20px;
-    border-radius: 12px; font-weight: 600; transition: transform 0.16s var(--ease-out), opacity 0.16s ease;
+    border-radius: 14px; font-weight: 600; transition: transform 0.16s var(--ease-out), opacity 0.16s ease;
   }
   .btn:active { transform: scale(0.98); opacity: 0.7; }
   .tap-text { transition: opacity 0.16s ease; }
@@ -173,15 +196,15 @@
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .check:checked { border-color: var(--accent-fill); background: var(--accent-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center; }
-  .search { display: flex; min-height: 44px; width: 100%; align-items: center; gap: 8px; padding: 0 12px; border-radius: 12px; background: var(--fill); text-align: left; }
+  .search { display: flex; min-height: 44px; width: 100%; align-items: center; gap: 8px; padding: 0 12px; border-radius: 12px; background: var(--surface); text-align: left; }
 
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 /* Arabic reaches further below the line than Latin. Outside the layers, so it wins over the size classes. */
-:is(h1, p):has(> bdi:lang(ar)):is(.text-large, .text-head) { line-height: 1.5; }
+:is(h1, p):has(> bdi:lang(ar)):is(.text-large, .text-section) { line-height: 1.5; }
 
-@media (max-resolution: 1.5dppx) { .list > * + * { background-size: 100% 1px; } }
+@media (max-resolution: 1.5dppx) { .rows > * + * { background-size: 100% 1px; } }
 
 @utility pt-safe { padding-top: env(safe-area-inset-top); }
 @utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
@@ -205,12 +228,12 @@
   .alert { transform: scale(0.95); opacity: 0; }
   .toast { transform: translateY(-120%); opacity: 0; }
 }
-/* Cook mode: how far along. */
-.bar-fill { transform-origin: left; transition: transform 0.25s var(--ease-out); }
+/* Cook mode: how far along. It slides, so its round end keeps its shape. */
+.bar-fill { transition: transform 0.25s var(--ease-out); }
 
 /* Less motion: things fade, nothing travels. */
 @media (prefers-reduced-motion: reduce) {
-  .btn:active { transform: none; }
+  :is(.btn, button.card, button.tap-card):active { transform: none; }
   .segmented-thumb, .switch::after, .bar-fill { transition: none; }
   [data-closing] .sheet { transform: none; opacity: 0; }
   [data-closing] .alert { transform: none; }

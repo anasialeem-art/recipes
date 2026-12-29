@@ -156,12 +156,12 @@ function Editor({ draftKey, initial, restored, toRecipe, onDiscard }: { draftKey
           </Group>
 
           <section>
-            <h2 className="px-4 pb-2 text-title font-semibold">Steps</h2>
+            <h2 className="px-1 pb-2 text-section font-bold">Steps</h2>
             <div className="space-y-3">
               <Sortable items={dish.steps} keyOf={(s) => s.id} onChange={(steps) => set({ steps })} label="step" render={(s, handle, i) => (
                 <StepEditor step={s} number={i + 1} handle={handle} ingredients={ingredients} onChange={(c) => editStep(s.id, c)} onRemove={() => set({ steps: dish.steps.filter((x) => x.id !== s.id) })} />
               )} />
-              <div className="list"><ActionRow onClick={() => set({ steps: [...dish.steps, { id: uid(), text: '', timerMinutes: null }] })}>Add step</ActionRow></div>
+              <div className="card rows"><ActionRow onClick={() => set({ steps: [...dish.steps, { id: uid(), text: '', timerMinutes: null }] })}>Add step</ActionRow></div>
             </div>
           </section>
 
@@ -198,7 +198,7 @@ function Editor({ draftKey, initial, restored, toRecipe, onDiscard }: { draftKey
         </div>
 
         {(error || dirty) && (
-          <div className="material sticky bottom-(--bar-h) z-20 -mx-4 space-y-2 px-4 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] shadow-[0_-0.5px_0_var(--line)]">
+          <div className="bg-surface sticky bottom-(--bar-h) z-20 -mx-4 space-y-2 px-4 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] shadow-[0_-0.5px_0_var(--line)]">
             {error && <p role="alert" className="text-sub font-medium text-danger">{error}</p>}
             {dirty && <Button className="w-full" onClick={save}>Save</Button>}
           </div>
@@ -271,7 +271,7 @@ function StepEditor({ step, number, handle, ingredients, onChange, onRemove }: {
     el.focus()
   }
   return (
-    <div className="rounded-xl bg-surface pb-1" data-step-editor={number}>
+    <div className="rounded-2xl bg-surface pb-1" data-step-editor={number}>
       <div className="flex items-center pr-1"><RemoveButton label={`Remove step ${number}`} onClick={onRemove} /><p className="flex-1 font-semibold">Step {number}</p>{handle}</div>
       <textarea ref={area} dir="auto" className="input min-h-12 px-4 pb-3" aria-label={`Step ${number} text`} placeholder="What to do. Tap an ingredient below to insert it." value={step.text} onChange={type} />
       {ingredients.length > 0 && (

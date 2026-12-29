@@ -40,7 +40,7 @@ A list of dishes to cook through, not a feed of other people's recipes. Every di
 - Everything is aligned left, Arabic names too.
 - No em dashes in UI text.
 - Light and dark mode.
-- It should look as if Apple had made it: professional, quiet, precise. No graphics, no pictures, no patterns and no decoration. The owner's words, and they are binding.
+- It should look as if Apple had made it: professional, quiet, precise. No pictures, no patterns, no illustrations. The model is Apple Health: every group owns one color that runs through its titles, icons, bars and buttons, and information sits in blocks with big numbers. Plain gray lists were rejected as too barebones.
 
 ## Evidence on Hand
 

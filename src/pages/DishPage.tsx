@@ -1,5 +1,6 @@
-import { Heart, Trash2 } from 'lucide-react'
+import { Beef, Clock, Globe, Heart, NotebookPen, Trash2, Wheat } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { Fact, Head } from '../components/Blocks'
 import { Photo } from '../components/Photo'
 import { IngredientList, LinkedRecipe, ServingsControl, StepText } from '../components/Recipe'
 import { Confirm } from '../components/Sheet'
@@ -16,6 +17,8 @@ import { navigate } from '../lib/router'
 import { factorFor } from '../lib/scaling'
 import { STATUSES, type CookLogEntry, type Dish } from '../lib/types'
 import { formatDate, plural } from '../lib/util'
+
+const ICON = { size: 17, strokeWidth: 2.4, 'aria-hidden': true } as const
 
 // Chosen servings stay while the app is open.
 const chosen = new Map<string, number>()
@@ -43,24 +46,29 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
         <TextButton aria-label="Edit dish" onClick={() => navigate(`/edit/${id}`)}>Edit</TextButton>
       </TopBar>
       <main className="px-4">
-        <p className="-mt-1.5 pb-5 text-muted">{[label(dish.time), label(dish.cuisine), ...dish.proteins.map(label), ...dish.carbs.map(label)].join('\u00a0· ')}</p>
-        <div className="space-y-7 pb-8">
-          {dish.photo && <Photo id={dish.photo} className="aspect-[16/10] rounded-xl" />}
+        <div className="space-y-3 pt-0.5 pb-8 [&>section]:pt-4">
+          {dish.photo && <Photo id={dish.photo} className="aspect-[16/10] rounded-2xl" />}
+          <div className="flex flex-wrap gap-3">
+            <Fact icon={<Clock {...ICON} />} name="Time">{label(dish.time)}</Fact>
+            <Fact icon={<Globe {...ICON} />} name="Cuisine">{label(dish.cuisine)}</Fact>
+            {dish.proteins.length > 0 && <Fact icon={<Beef {...ICON} />} name="Protein">{dish.proteins.map(label).join(', ')}</Fact>}
+            {dish.carbs.length > 0 && <Fact icon={<Wheat {...ICON} />} name="Carb">{dish.carbs.map(label).join(', ')}</Fact>}
+          </div>
           <Segmented label="Status" options={STATUSES.map((s) => ({ value: s, text: label(s) }))} value={dish.status} onChange={(status) => updateDish(id, { status })} />
 
           {nextTime && (
-            <div className="rounded-xl bg-surface px-4 py-3">
-              <p className="text-sub font-semibold text-muted">For next time</p>
+            <div className="rounded-2xl bg-surface px-4 py-3">
+              <Head icon={<NotebookPen {...ICON} />}>For next time</Head>
               <p className="pt-0.5 whitespace-pre-line"><Bdi>{nextTime.note}</Bdi></p>
             </div>
           )}
 
           {!recipe && (
-            <div className="rounded-xl bg-surface p-4 pt-5">
+            <div className="rounded-2xl bg-surface p-4 pt-5">
               <p className="text-title font-semibold">No recipe yet</p>
               <p className="pt-1 pb-5 text-muted">Add the ingredients and steps when you cook it.</p>
               <Button className="w-full" onClick={() => navigate(`/edit/${id}?recipe`)}>Add recipe</Button>
-              <Button kind="gray" className="mt-2.5 w-full" onClick={() => navigate(`/finish/${id}`)}>I cooked this</Button>
+              <Button kind="soft" className="mt-2.5 w-full" onClick={() => navigate(`/finish/${id}`)}>I cooked this</Button>
             </div>
           )}
 
@@ -75,14 +83,12 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
 
           {dish.steps.length > 0 && (
             <Section title="Steps">
-              <ol className="list">
+              <ol className="space-y-3">
                 {dish.steps.map((s, i) => (
-                  <li key={s.id} className="flex gap-3 px-4 py-3.5" data-step={i + 1}>
-                    <span className="w-5 shrink-0 font-semibold text-muted tabular-nums">{i + 1}</span>
-                    <div className="min-w-0 flex-1 space-y-3">
-                      <p><StepText text={s.text} ingredients={dish.ingredients} factor={factor} /></p>
-                      <StepTimer dish={dish} step={s} index={i} />
-                    </div>
+                  <li key={s.id} className="card px-4 pt-3 pb-4" data-step={i + 1}>
+                    <Head>Step {i + 1}</Head>
+                    <p className="pt-1"><StepText text={s.text} ingredients={dish.ingredients} factor={factor} /></p>
+                    {s.timerMinutes && <div className="pt-3"><StepTimer dish={dish} step={s} index={i} /></div>}
                   </li>
                 ))}
               </ol>
@@ -104,8 +110,8 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
         </div>
 
         {recipe && (
-          <div className="material sticky bottom-(--bar-h) z-20 -mx-4 flex gap-2.5 px-4 py-2.5 shadow-[0_-0.5px_0_var(--line)]">
-            {session && dish.steps.length > 0 && <Button kind="gray" onClick={() => db.cookSessions.delete(id)}>Start over</Button>}
+          <div className="bg-surface sticky bottom-(--bar-h) z-20 -mx-4 flex gap-2.5 px-4 py-2.5 shadow-[0_-0.5px_0_var(--line)]">
+            {session && dish.steps.length > 0 && <Button kind="soft" onClick={() => db.cookSessions.delete(id)}>Start over</Button>}
             {dish.steps.length > 0
               ? <Button className="flex-1 px-3!" onClick={() => navigate(`/cook/${id}?servings=${now}`)}>{session ? `Continue step ${currentStep(session, dish) + 1}` : 'Start cooking'}</Button>
               : <Button className="flex-1" onClick={() => navigate(`/finish/${id}`)}>I cooked this</Button>}
@@ -116,7 +122,7 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
   )
 }
 
-const Section = ({ title, children }: { title: string; children: ReactNode }) => <section><h2 className="px-4 pb-2 text-title font-semibold">{title}</h2>{children}</section>
+const Section = ({ title, children }: { title: string; children: ReactNode }) => <section><h2 className="px-1 pb-2 text-section font-bold">{title}</h2>{children}</section>
 
 function LogItem({ dish, entry }: { dish: Dish; entry: CookLogEntry }) {
   const [asking, setAsking] = useState(false)
