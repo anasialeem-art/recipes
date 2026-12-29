@@ -1,0 +1,3917 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "id": "basics",
+      "name": "Basics",
+      "titles": [
+        {
+          "id": "rice",
+          "name": "Rice"
+        },
+        {
+          "id": "potatoes",
+          "name": "Potatoes"
+        },
+        {
+          "id": "bread",
+          "name": "Bread"
+        }
+      ]
+    },
+    {
+      "id": "proteins",
+      "name": "Proteins",
+      "titles": [
+        {
+          "id": "chicken",
+          "name": "Chicken"
+        },
+        {
+          "id": "beef-lamb",
+          "name": "Beef and lamb"
+        },
+        {
+          "id": "fish-seafood",
+          "name": "Fish and seafood"
+        }
+      ]
+    },
+    {
+      "id": "full-meals",
+      "name": "Full meals",
+      "titles": [
+        {
+          "id": "rice-dishes",
+          "name": "Rice dishes"
+        },
+        {
+          "id": "pasta-noodles",
+          "name": "Pasta and noodles"
+        },
+        {
+          "id": "sandwiches-wraps",
+          "name": "Sandwiches and wraps"
+        },
+        {
+          "id": "baked-stuffed",
+          "name": "Baked and stuffed"
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "name": "Extras",
+      "titles": [
+        {
+          "id": "soups",
+          "name": "Soups"
+        },
+        {
+          "id": "salads",
+          "name": "Salads"
+        },
+        {
+          "id": "dips-sauces",
+          "name": "Dips and sauces"
+        },
+        {
+          "id": "snacks",
+          "name": "Snacks"
+        },
+        {
+          "id": "breakfast",
+          "name": "Breakfast"
+        },
+        {
+          "id": "desserts",
+          "name": "Desserts"
+        }
+      ]
+    }
+  ],
+  "dishes": [
+    {
+      "id": "basmati",
+      "name": "Basmati rice",
+      "titleId": "rice",
+      "cuisine": "basic",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "jasmine-rice",
+      "name": "Jasmine rice",
+      "titleId": "rice",
+      "cuisine": "basic",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "egyptian-rice",
+      "name": "Egyptian rice",
+      "titleId": "rice",
+      "cuisine": "egyptian",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "rice-vermicelli",
+      "name": "رز بالشعرية",
+      "titleId": "rice",
+      "cuisine": "egyptian",
+      "proteins": [],
+      "carbs": [
+        "rice",
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "yellow-rice",
+      "name": "Yellow aromatic rice",
+      "titleId": "rice",
+      "cuisine": "arabic",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "bukhari-rice",
+      "name": "رز بخاري",
+      "titleId": "rice",
+      "cuisine": "arabic",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "garlic-butter-rice",
+      "name": "Garlic butter rice",
+      "titleId": "rice",
+      "cuisine": "basic",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "roz-meammar",
+      "name": "رز معمر",
+      "titleId": "rice",
+      "cuisine": "egyptian",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "couscous",
+      "name": "Couscous",
+      "titleId": "rice",
+      "cuisine": "arabic",
+      "proteins": [],
+      "carbs": [
+        "other"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mashed-potatoes",
+      "name": "Mashed potatoes",
+      "titleId": "potatoes",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "roast-potatoes",
+      "name": "Crispy roast potatoes",
+      "titleId": "potatoes",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "smashed-potatoes",
+      "name": "Smashed potatoes",
+      "titleId": "potatoes",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "fries",
+      "name": "Homemade fries",
+      "titleId": "potatoes",
+      "cuisine": "american",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "wedges",
+      "name": "Potato wedges",
+      "titleId": "potatoes",
+      "cuisine": "american",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "potato-gratin",
+      "name": "Potato gratin",
+      "titleId": "potatoes",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "bratkartoffeln",
+      "name": "Bratkartoffeln",
+      "titleId": "potatoes",
+      "cuisine": "german",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "potato-salad",
+      "name": "Potato salad",
+      "titleId": "potatoes",
+      "cuisine": "german",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "batata-harra",
+      "name": "بطاطا حرة",
+      "titleId": "potatoes",
+      "cuisine": "arabic",
+      "proteins": [],
+      "carbs": [
+        "potato"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "garlic-bread",
+      "name": "Garlic bread",
+      "titleId": "bread",
+      "cuisine": "italian",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "aish-baladi",
+      "name": "عيش بلدي",
+      "titleId": "bread",
+      "cuisine": "egyptian",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pita",
+      "name": "Pita / Lebanese bread",
+      "titleId": "bread",
+      "cuisine": "arabic",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "naan",
+      "name": "Naan",
+      "titleId": "bread",
+      "cuisine": "indian",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "flour-tortillas",
+      "name": "Flour tortillas",
+      "titleId": "bread",
+      "cuisine": "mexican",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "burger-buns",
+      "name": "Burger buns",
+      "titleId": "bread",
+      "cuisine": "american",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "whole-roast-chicken",
+      "name": "Whole roast chicken",
+      "titleId": "chicken",
+      "cuisine": "european",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "grilled-chicken",
+      "name": "Grilled chicken",
+      "titleId": "chicken",
+      "cuisine": "basic",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lemon-garlic-thighs",
+      "name": "Lemon garlic thighs",
+      "titleId": "chicken",
+      "cuisine": "european",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "honey-garlic-chicken",
+      "name": "Honey garlic chicken",
+      "titleId": "chicken",
+      "cuisine": "asian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "peri-peri-chicken",
+      "name": "Peri peri chicken",
+      "titleId": "chicken",
+      "cuisine": "other",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "schnitzel",
+      "name": "Schnitzel",
+      "titleId": "chicken",
+      "cuisine": "german",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chicken-parmesan",
+      "name": "Chicken parmesan",
+      "titleId": "chicken",
+      "cuisine": "italian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "napoli"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "fried-chicken",
+      "name": "Fried chicken",
+      "titleId": "chicken",
+      "cuisine": "american",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "shish-tawook",
+      "name": "شيش طاووق",
+      "titleId": "chicken",
+      "cuisine": "arabic",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "butter-chicken",
+      "name": "Butter chicken",
+      "titleId": "chicken",
+      "cuisine": "indian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "steak",
+      "name": "Steak with garlic butter",
+      "titleId": "beef-lamb",
+      "cuisine": "european",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pepper-steak",
+      "name": "Pepper steak",
+      "titleId": "beef-lamb",
+      "cuisine": "asian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "beef-stroganoff",
+      "name": "Beef stroganoff",
+      "titleId": "beef-lamb",
+      "cuisine": "european",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "roast-beef",
+      "name": "Roast beef",
+      "titleId": "beef-lamb",
+      "cuisine": "european",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pot-roast",
+      "name": "Pot roast",
+      "titleId": "beef-lamb",
+      "cuisine": "american",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pulled-beef",
+      "name": "Pulled beef",
+      "titleId": "beef-lamb",
+      "cuisine": "american",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lamb-shoulder",
+      "name": "كتف ضاني",
+      "titleId": "beef-lamb",
+      "cuisine": "egyptian",
+      "proteins": [
+        "lamb"
+      ],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "grilled-kofta",
+      "name": "كفتة مشوية",
+      "titleId": "beef-lamb",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef",
+        "lamb"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pan-seared-salmon",
+      "name": "Pan seared salmon",
+      "titleId": "fish-seafood",
+      "cuisine": "european",
+      "proteins": [
+        "fish"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "honey-garlic-salmon",
+      "name": "Honey garlic salmon",
+      "titleId": "fish-seafood",
+      "cuisine": "asian",
+      "proteins": [
+        "fish"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "baked-sea-bream",
+      "name": "Whole baked sea bream",
+      "titleId": "fish-seafood",
+      "cuisine": "european",
+      "proteins": [
+        "fish"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "garlic-butter-shrimp",
+      "name": "Garlic butter shrimp",
+      "titleId": "fish-seafood",
+      "cuisine": "european",
+      "proteins": [
+        "seafood"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "shrimp-tagen",
+      "name": "طاجن جمبري",
+      "titleId": "fish-seafood",
+      "cuisine": "egyptian",
+      "proteins": [
+        "seafood"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "seafood-risotto",
+      "name": "Seafood risotto",
+      "titleId": "rice-dishes",
+      "cuisine": "italian",
+      "proteins": [
+        "seafood"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lemon-chicken-risotto",
+      "name": "Chicken risotto, lemon",
+      "titleId": "rice-dishes",
+      "cuisine": "italian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "tomato-chicken-risotto",
+      "name": "Chicken risotto, tomato",
+      "titleId": "rice-dishes",
+      "cuisine": "italian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chicken-biryani",
+      "name": "Chicken biryani",
+      "titleId": "rice-dishes",
+      "cuisine": "indian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "basmati"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "kabsa",
+      "name": "كبسة",
+      "titleId": "rice-dishes",
+      "cuisine": "arabic",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "sayadeya",
+      "name": "صيادية",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "fish"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "koshari",
+      "name": "كشري",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "rice",
+        "pasta"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "fatta",
+      "name": "فتة",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice",
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "egyptian-rice"
+        },
+        {
+          "dishId": "aish-baladi"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lebanese-chicken-fatteh",
+      "name": "فتة دجاج لبنانية",
+      "titleId": "rice-dishes",
+      "cuisine": "arabic",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice",
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "basmati"
+        },
+        {
+          "dishId": "pita"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chicken-piccata",
+      "name": "بيكاتا فراخ",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "basmati"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "koftet-roz",
+      "name": "كفتة الرز",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "egyptian-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "dawood-basha",
+      "name": "داوود باشا",
+      "titleId": "rice-dishes",
+      "cuisine": "arabic",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "rice-vermicelli"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "kebab-halla",
+      "name": "كباب حلة",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "egyptian-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "bamia",
+      "name": "بامية",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "egyptian-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "sabanekh",
+      "name": "سبانخ",
+      "titleId": "rice-dishes",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "egyptian-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "nasi-goreng",
+      "name": "Nasi goreng",
+      "titleId": "rice-dishes",
+      "cuisine": "asian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "jasmine-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "katsu-curry",
+      "name": "Katsu curry",
+      "titleId": "rice-dishes",
+      "cuisine": "asian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "jasmine-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "cashew-chicken",
+      "name": "Cashew chicken",
+      "titleId": "rice-dishes",
+      "cuisine": "asian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "jasmine-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "orange-chicken",
+      "name": "Orange chicken",
+      "titleId": "rice-dishes",
+      "cuisine": "asian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "jasmine-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "teriyaki-salmon-bowl",
+      "name": "Teriyaki salmon bowl",
+      "titleId": "rice-dishes",
+      "cuisine": "asian",
+      "proteins": [
+        "fish"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "jasmine-rice"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "bolognese",
+      "name": "Pasta bolognese (rigatoni)",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lasagna",
+      "name": "Lasagna",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "bolognese"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "macarona-bechamel",
+      "name": "مكرونة بشاميل",
+      "titleId": "pasta-noodles",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "napoli",
+      "name": "Napoli",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "arrabbiata",
+      "name": "Arrabbiata",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "napoli"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "aglio-e-olio",
+      "name": "Aglio e olio",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "carbonara",
+      "name": "Carbonara",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chicken-alfredo",
+      "name": "Chicken alfredo",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mushroom-pasta",
+      "name": "Creamy mushroom pasta",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pink-sauce-pasta",
+      "name": "Pink sauce pasta",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "napoli"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pesto-pasta",
+      "name": "Pesto pasta",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "shrimp-linguine",
+      "name": "Shrimp linguine, garlic and lemon",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "seafood"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "seafood-pasta",
+      "name": "Seafood pasta in tomato sauce",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "seafood"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "napoli"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "spaghetti-meatballs",
+      "name": "Spaghetti and meatballs",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "napoli"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mac-and-cheese",
+      "name": "Mac and cheese",
+      "titleId": "pasta-noodles",
+      "cuisine": "american",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chicken-lemon-orzo",
+      "name": "Orzo with chicken and lemon",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "gnocchi-brown-butter",
+      "name": "Gnocchi in brown butter",
+      "titleId": "pasta-noodles",
+      "cuisine": "italian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "potato"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lesan-asfour-tagen",
+      "name": "طاجن لسان عصفور باللحمة",
+      "titleId": "pasta-noodles",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "shaareya-tagen",
+      "name": "طاجن شعرية",
+      "titleId": "pasta-noodles",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mi-goreng",
+      "name": "Mi goreng",
+      "titleId": "pasta-noodles",
+      "cuisine": "asian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "smash-burger",
+      "name": "Smash burger",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "american",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "burger-buns"
+        },
+        {
+          "dishId": "burger-sauce"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "normal-burger",
+      "name": "Normal burger",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "american",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "burger-buns"
+        },
+        {
+          "dishId": "burger-sauce"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "crispy-chicken-burger",
+      "name": "Crispy chicken burger",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "american",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "burger-buns"
+        },
+        {
+          "dishId": "fried-chicken"
+        },
+        {
+          "dishId": "coleslaw"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chicken-shawarma",
+      "name": "شاورما فراخ",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "arabic",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "pita"
+        },
+        {
+          "dishId": "toum"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "beef-shawarma",
+      "name": "شاورما لحمة",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "arabic",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "pita"
+        },
+        {
+          "dishId": "tahina"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "hawawshi",
+      "name": "حواوشي",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "aish-baladi"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "kebda",
+      "name": "كبدة إسكندراني",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "aish-baladi"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "sogoq",
+      "name": "سجق إسكندراني",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "aish-baladi"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "buffalo-chicken-wraps",
+      "name": "Buffalo chicken wraps",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "american",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "flour-tortillas"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "fajitas",
+      "name": "Fajitas",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "mexican",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "flour-tortillas"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "beef-tacos",
+      "name": "Beef tacos",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "mexican",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "flour-tortillas"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "birria",
+      "name": "Birria",
+      "titleId": "sandwiches-wraps",
+      "cuisine": "mexican",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mahshi",
+      "name": "محشي",
+      "titleId": "baked-stuffed",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "waraq-enab",
+      "name": "ورق عنب",
+      "titleId": "baked-stuffed",
+      "cuisine": "arabic",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "rice"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mesakaa",
+      "name": "مسقعة",
+      "titleId": "baked-stuffed",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "other"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "roqaq",
+      "name": "رقاق باللحمة المفرومة",
+      "titleId": "baked-stuffed",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "potato-meat-tray",
+      "name": "صينية بطاطس باللحمة",
+      "titleId": "baked-stuffed",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "potato"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "potato-puree-meat",
+      "name": "بطاطس بوريه باللحمة المفرومة",
+      "titleId": "baked-stuffed",
+      "cuisine": "egyptian",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "potato"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "mashed-potatoes"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "tomato-soup",
+      "name": "Tomato soup",
+      "titleId": "soups",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "french-onion-soup",
+      "name": "French onion soup",
+      "titleId": "soups",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mushroom-soup",
+      "name": "Creamy mushroom soup",
+      "titleId": "soups",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chicken-noodle-soup",
+      "name": "Chicken noodle soup",
+      "titleId": "soups",
+      "cuisine": "american",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lentil-soup",
+      "name": "شوربة عدس",
+      "titleId": "soups",
+      "cuisine": "egyptian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lesan-asfour-soup",
+      "name": "شوربة لسان عصفور",
+      "titleId": "soups",
+      "cuisine": "egyptian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "pasta"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "seafood-soup",
+      "name": "شوربة سي فود",
+      "titleId": "soups",
+      "cuisine": "egyptian",
+      "proteins": [
+        "seafood"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "molokhia",
+      "name": "ملوخية",
+      "titleId": "soups",
+      "cuisine": "egyptian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "tabbouleh",
+      "name": "تبولة",
+      "titleId": "salads",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "other"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "fattoush",
+      "name": "فتوش",
+      "titleId": "salads",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "pita"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "salata-baladi",
+      "name": "سلطة بلدي",
+      "titleId": "salads",
+      "cuisine": "egyptian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "cucumber-yogurt",
+      "name": "خيار بلبن",
+      "titleId": "salads",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "dakkous",
+      "name": "دقوس",
+      "titleId": "salads",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "coleslaw",
+      "name": "Coleslaw",
+      "titleId": "salads",
+      "cuisine": "american",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "tahina",
+      "name": "سلطة طحينة",
+      "titleId": "dips-sauces",
+      "cuisine": "egyptian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "baba-ghanoush",
+      "name": "بابا غنوج",
+      "titleId": "dips-sauces",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mutabbal",
+      "name": "متبل",
+      "titleId": "dips-sauces",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "hummus",
+      "name": "حمص",
+      "titleId": "dips-sauces",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "muhammara",
+      "name": "محمرة",
+      "titleId": "dips-sauces",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "toum",
+      "name": "ثومية",
+      "titleId": "dips-sauces",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "labneh",
+      "name": "لبنة",
+      "titleId": "dips-sauces",
+      "cuisine": "arabic",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "tzatziki",
+      "name": "Tzatziki",
+      "titleId": "dips-sauces",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "guacamole",
+      "name": "Guacamole",
+      "titleId": "dips-sauces",
+      "cuisine": "mexican",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "whipped-feta",
+      "name": "Whipped feta",
+      "titleId": "dips-sauces",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "romesco",
+      "name": "Romesco",
+      "titleId": "dips-sauces",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chimichurri",
+      "name": "Chimichurri",
+      "titleId": "dips-sauces",
+      "cuisine": "other",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "brown-gravy",
+      "name": "Brown gravy",
+      "titleId": "dips-sauces",
+      "cuisine": "european",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "peppercorn-sauce",
+      "name": "Peppercorn sauce",
+      "titleId": "dips-sauces",
+      "cuisine": "european",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "burger-sauce",
+      "name": "Burger sauce",
+      "titleId": "dips-sauces",
+      "cuisine": "american",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "sambousek",
+      "name": "سمبوسك",
+      "titleId": "snacks",
+      "cuisine": "arabic",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "spinach-feta-rolls",
+      "name": "Spinach feta rolls",
+      "titleId": "snacks",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "sausage-rolls",
+      "name": "Sausage rolls",
+      "titleId": "snacks",
+      "cuisine": "european",
+      "proteins": [
+        "beef"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "spring-rolls",
+      "name": "Spring rolls",
+      "titleId": "snacks",
+      "cuisine": "asian",
+      "proteins": [
+        "chicken"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "onion-rings",
+      "name": "Onion rings",
+      "titleId": "snacks",
+      "cuisine": "american",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "mozzarella-sticks",
+      "name": "Mozzarella sticks",
+      "titleId": "snacks",
+      "cuisine": "american",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "potato-croquettes",
+      "name": "Potato croquettes",
+      "titleId": "snacks",
+      "cuisine": "european",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "potato"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "mashed-potatoes"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "shakshuka",
+      "name": "شكشوكة",
+      "titleId": "breakfast",
+      "cuisine": "egyptian",
+      "proteins": [
+        "eggs"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "omelette",
+      "name": "Omelette",
+      "titleId": "breakfast",
+      "cuisine": "european",
+      "proteins": [
+        "eggs"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "scrambled-eggs",
+      "name": "Scrambled eggs",
+      "titleId": "breakfast",
+      "cuisine": "european",
+      "proteins": [
+        "eggs"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "eggs-basterma",
+      "name": "بيض بالبسطرمة",
+      "titleId": "breakfast",
+      "cuisine": "egyptian",
+      "proteins": [
+        "eggs",
+        "beef"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "ful",
+      "name": "فول",
+      "titleId": "breakfast",
+      "cuisine": "egyptian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "taameya",
+      "name": "طعمية",
+      "titleId": "breakfast",
+      "cuisine": "egyptian",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "breakfast-burrito",
+      "name": "Breakfast burrito",
+      "titleId": "breakfast",
+      "cuisine": "mexican",
+      "proteins": [
+        "eggs"
+      ],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [
+        {
+          "dishId": "flour-tortillas"
+        }
+      ],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "overnight-oats",
+      "name": "Overnight oats",
+      "titleId": "breakfast",
+      "cuisine": "other",
+      "proteins": [
+        "veggie"
+      ],
+      "carbs": [
+        "other"
+      ],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "creme-caramel",
+      "name": "Crème caramel",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "long",
+      "status": "cooked",
+      "favorite": false,
+      "baseServings": 6,
+      "ingredients": [
+        {
+          "id": "i1",
+          "section": "Caramel",
+          "name": "sugar",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "id": "i2",
+          "section": "Caramel",
+          "name": "water",
+          "amount": 90,
+          "unit": "ml"
+        },
+        {
+          "id": "i3",
+          "section": "Caramel",
+          "name": "water to stop the cooking",
+          "amount": 45,
+          "unit": "ml"
+        },
+        {
+          "id": "i4",
+          "section": "Custard",
+          "name": "eggs",
+          "amount": 6,
+          "unit": null
+        },
+        {
+          "id": "i5",
+          "section": "Custard",
+          "name": "sugar",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "id": "i6",
+          "section": "Custard",
+          "name": "whole milk",
+          "amount": 530,
+          "unit": "ml"
+        },
+        {
+          "id": "i7",
+          "section": "Custard",
+          "name": "heavy cream",
+          "amount": 530,
+          "unit": "ml"
+        },
+        {
+          "id": "i8",
+          "section": "Custard",
+          "name": "vanilla extract",
+          "amount": 22,
+          "unit": "ml"
+        },
+        {
+          "id": "i9",
+          "section": "Custard",
+          "name": "salt",
+          "amount": 1,
+          "unit": "pinch"
+        }
+      ],
+      "steps": [
+        {
+          "text": "Heat the oven to 135°C and lightly grease the ramekins (180 to 240 ml each).",
+          "timerMinutes": null
+        },
+        {
+          "text": "Melt {i1} and {i2} over medium-low heat without stirring. Once dark golden, take it off the heat and carefully add {i3}. It will spit.",
+          "timerMinutes": null
+        },
+        {
+          "text": "Pour the caramel into the ramekins and put them in the freezer.",
+          "timerMinutes": 15
+        },
+        {
+          "text": "Bring {i6} and {i7} just to a boil, then dissolve {i5} in it.",
+          "timerMinutes": null
+        },
+        {
+          "text": "Mix {i4}, {i9} and {i8} with a fork, without beating in air. Slowly stream in the hot milk while stirring, then strain.",
+          "timerMinutes": null
+        },
+        {
+          "text": "Fill the ramekins, set them in a deep pan and add hot water to about 2 cm below the rims.",
+          "timerMinutes": null
+        },
+        {
+          "text": "Bake until the edges are set and the center still jiggles. The water bath should not boil.",
+          "timerMinutes": 60
+        },
+        {
+          "text": "Cool at room temperature for 3 to 4 hours.",
+          "timerMinutes": 180
+        },
+        {
+          "text": "Chill for at least 6 hours, ideally 24. Loosen the edges with a knife and flip onto a plate.",
+          "timerMinutes": 360
+        }
+      ],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": {
+        "name": "Chef Jean-Pierre",
+        "url": "https://chefjeanpierre.com/?p=10315"
+      },
+      "cookLog": [
+        {
+          "date": "2026-12-29",
+          "rating": null,
+          "note": "",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "id": "creme-brulee",
+      "name": "Crème brûlée",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "tiramisu",
+      "name": "Tiramisu",
+      "titleId": "desserts",
+      "cuisine": "italian",
+      "proteins": [],
+      "carbs": [],
+      "time": "long",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "roz-bel-laban",
+      "name": "رز بلبن",
+      "titleId": "desserts",
+      "cuisine": "egyptian",
+      "proteins": [],
+      "carbs": [
+        "rice"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "om-ali",
+      "name": "أم علي",
+      "titleId": "desserts",
+      "cuisine": "egyptian",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "lava-cake",
+      "name": "Chocolate lava cake",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "brownies",
+      "name": "Brownies",
+      "titleId": "desserts",
+      "cuisine": "american",
+      "proteins": [],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "apple-crumble",
+      "name": "Apple crumble",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "vanilla-souffle",
+      "name": "Vanilla soufflé",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "chocolate-souffle",
+      "name": "Chocolate soufflé",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "medium",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "crepes",
+      "name": "Crêpes",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "pancakes",
+      "name": "Pancakes",
+      "titleId": "desserts",
+      "cuisine": "american",
+      "proteins": [],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "waffles",
+      "name": "Waffles",
+      "titleId": "desserts",
+      "cuisine": "european",
+      "proteins": [],
+      "carbs": [],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    },
+    {
+      "id": "french-toast",
+      "name": "French toast",
+      "titleId": "desserts",
+      "cuisine": "american",
+      "proteins": [],
+      "carbs": [
+        "bread"
+      ],
+      "time": "quick",
+      "status": "want-to-try",
+      "favorite": false,
+      "baseServings": 4,
+      "ingredients": [],
+      "steps": [],
+      "components": [],
+      "notes": "",
+      "photo": null,
+      "source": null,
+      "cookLog": []
+    }
+  ]
+}
