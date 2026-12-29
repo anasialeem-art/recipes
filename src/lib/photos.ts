@@ -44,8 +44,9 @@ export async function removeUnusedPhotos(): Promise<void> {
     const used = new Set<string>()
     collectPhotoIds(await db.dishes.toArray(), used)
     collectPhotoIds(await db.drafts.toArray(), used)
-    const unused = (await db.photos.toCollection().primaryKeys()).filter((id) => !used.has(id))
-    if (unused.length) await db.photos.bulkDelete(unused)
+    // Fresh photos are skipped: a form in another window may not have saved its draft yet.
+    const before = Date.now() - 3600_000
+    await db.photos.filter((p) => !used.has(p.id) && p.createdAt < before).delete()
   })
 }
 

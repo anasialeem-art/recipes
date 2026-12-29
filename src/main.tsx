@@ -11,11 +11,13 @@ import './index.css'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { initDb, requestPersistence } from './lib/db'
+import { removeUnusedPhotos } from './lib/photos'
 
 const root = createRoot(document.getElementById('root')!)
 initDb().then(
   () => {
     root.render(<App />)
+    removeUnusedPhotos().catch(console.error)
     requestPersistence().catch(() => {})
   },
   (e) =>

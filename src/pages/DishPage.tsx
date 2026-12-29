@@ -77,7 +77,7 @@ export function DishPage({ id, servings }: { id: string; servings?: number }) {
           <div className="rounded-3xl bg-surface p-6 text-center shadow-card">
             <p className="text-lg font-bold">No recipe yet</p>
             <p className="pt-1 pb-5 text-muted">Add the ingredients and steps when you cook it.</p>
-            <Button className="w-full" onClick={() => navigate(`/edit/${id}`)}><Pencil size={20} />Add recipe</Button>
+            <Button className="w-full" onClick={() => navigate(`/edit/${id}?recipe`)}><Pencil size={20} />Add recipe</Button>
             <Button kind="plain" className="mt-3 w-full" onClick={() => navigate(`/finish/${id}`)}>I cooked this</Button>
           </div>
         )}

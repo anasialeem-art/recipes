@@ -6,6 +6,7 @@ import { DataProvider } from './lib/data'
 import { savedScroll, useRoute } from './lib/router'
 import { GroupPage, TitlePage } from './pages/Browse'
 import { DishPage } from './pages/DishPage'
+import { EditorPage } from './pages/Editor'
 import { Home } from './pages/Home'
 import { FavoritesPage, SearchPage } from './pages/Lists'
 
@@ -24,6 +25,8 @@ function resolve(full: string): Route {
     case 'group': return tab(<GroupPage id={id} />)
     case 'title': return tab(<TitlePage key={id} id={id} />)
     case 'dish': return tab(<DishPage id={id} servings={Number(query.get('servings')) || undefined} />)
+    case 'edit': return { page: <EditorPage id={id} toRecipe={query.has('recipe')} />, bar: false }
+    case 'new': return { page: <EditorPage id={null} titleId={query.get('title') ?? undefined} name={query.get('name') ?? undefined} />, bar: false }
     default: return tab(<NotFound />)
   }
 }
