@@ -6,3 +6,5 @@ playwright-report
 *.tsbuildinfo
 # 122 MB, installed locally only (see skills-lock.json)
 .claude/skills/design-taste-frontend/
+# Local Claude settings, such as the impeccable hooks
+.claude/settings.local.json
