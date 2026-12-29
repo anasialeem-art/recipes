@@ -1,11 +1,11 @@
 import {
-  Beef, Cookie, CookingPot, Croissant, Drumstick, EggFried, Fish, IceCreamBowl, Pizza, Popcorn, Salad, Sandwich, Soup, Utensils, Wheat, type LucideIcon,
+  Bean, Beef, Cookie, CookingPot, Croissant, Drumstick, EggFried, Fish, IceCreamBowl, Pizza, Salad, Sandwich, Soup, Utensils, Wheat, type LucideIcon,
 } from 'lucide-react'
 import { usePhoto } from '../lib/photos'
 
 // Placeholder look per title: an icon on a plate, tinted with the title's hue.
 const LOOKS: Record<string, [LucideIcon, number]> = {
-  rice: [CookingPot, 95], potatoes: [Popcorn, 80], bread: [Croissant, 65],
+  rice: [CookingPot, 95], potatoes: [Bean, 80], bread: [Croissant, 65],
   chicken: [Drumstick, 55], 'beef-lamb': [Beef, 20], 'fish-seafood': [Fish, 225],
   'rice-dishes': [CookingPot, 130], 'pasta-noodles': [Utensils, 40], 'sandwiches-wraps': [Sandwich, 110], 'baked-stuffed': [Pizza, 30],
   soups: [Soup, 50], salads: [Salad, 145], 'dips-sauces': [Wheat, 170], snacks: [Cookie, 300], breakfast: [EggFried, 85], desserts: [IceCreamBowl, 350],
