@@ -30,7 +30,7 @@ test('a timer is visible everywhere, rings when it ends, and stops when dismisse
   await page.getByRole('button', { name: 'Start 15 min timer' }).click()
   await page.getByRole('button', { name: 'Start 1 h timer' }).click()
   await expect(strip(page).locator('[data-timer]')).toHaveCount(2)
-  for (const path of ['', 'search', 'favorites', 'progress', 'settings', 'group/mains', 'title/desserts', 'edit/creme-caramel', 'finish/creme-caramel', 'cook/creme-caramel']) {
+  for (const path of ['', 'search', 'favorites', 'progress', 'settings', 'group/full-meals', 'title/desserts', 'edit/creme-caramel', 'finish/creme-caramel', 'cook/creme-caramel']) {
     await go(page, path)
     await expect(strip(page)).toBeVisible()
   }
