@@ -3,26 +3,27 @@ import { useState } from 'react'
 import { useData } from '../lib/data'
 import { groupBySection, linkedIngredients, linkedServings } from '../lib/links'
 import { navigate } from '../lib/router'
-import { factorFor, formatAmount, formatIngredient, formatServings, MULTIPLIERS, parseStep } from '../lib/scaling'
+import { factorFor, formatAmount, formatServings, MULTIPLIERS, parseStep } from '../lib/scaling'
 import type { Component, Dish, Ingredient } from '../lib/types'
-import { Picture } from './Picture'
-import { Bdi, Button, Chip, IconButton } from './ui'
+import { ActionRow, Bdi, Segmented } from './ui'
 
 const servingsText = (n: number) => `${formatServings(n)} ${n === 1 ? 'serving' : 'servings'}`
 
 export function ServingsControl({ base, value, onChange }: { base: number; value: number; onChange: (n: number) => void }) {
+  const step = 'tap-text grid h-11 w-13 place-items-center disabled:opacity-30'
   return (
-    <div className="space-y-3 rounded-2xl bg-surface p-3 shadow-card">
-      <div className="flex items-center">
-        <p className="flex-1 pl-1 font-semibold">Servings</p>
-        <IconButton label="Fewer servings" className="bg-surface-2" disabled={value <= 1} onClick={() => onChange(Math.max(1, Math.ceil(value) - 1))}><Minus size={22} /></IconButton>
-        <output aria-label="Servings" className="w-14 text-center text-xl font-bold tabular-nums">{formatServings(value)}</output>
-        <IconButton label="More servings" className="bg-surface-2" onClick={() => onChange(Math.floor(value) + 1)}><Plus size={22} /></IconButton>
+    <div className="space-y-1 rounded-xl bg-surface p-3 pt-2">
+      <div className="flex items-center pl-1">
+        <p className="flex-1">Servings</p>
+        <output aria-label="Servings" className="min-w-12 pr-4 text-right text-title font-semibold tabular-nums">{formatServings(value)}</output>
+        <div className="flex items-center rounded-[10px] bg-fill">
+          <button type="button" aria-label="Fewer servings" className={step} disabled={value <= 1} onClick={() => onChange(Math.max(1, Math.ceil(value) - 1))}><Minus size={20} /></button>
+          <span className="h-5 w-px bg-line" />
+          <button type="button" aria-label="More servings" className={step} onClick={() => onChange(Math.floor(value) + 1)}><Plus size={20} /></button>
+        </div>
       </div>
-      <div className="grid grid-cols-4 gap-2">
-        {MULTIPLIERS.map((m) => (
-          <Chip key={m} on={Math.abs(value - base * m) < 1e-9} className="justify-center px-0!" onClick={() => onChange(base * m)}>{m}x</Chip>
-        ))}
+      <div className="pt-2">
+        <Segmented label="Scale" options={MULTIPLIERS.map((m) => ({ value: m, text: `${m}x` }))} value={MULTIPLIERS.find((m) => Math.abs(value - base * m) < 1e-9) ?? null} onChange={(m) => onChange(base * m)} />
       </div>
     </div>
   )
@@ -30,32 +31,32 @@ export function ServingsControl({ base, value, onChange }: { base: number; value
 
 export const checkKey = (dishId: string, i: Ingredient) => `${dishId}/${i.id}`
 
-/** Ingredients by section. With `checked` they can be ticked off. */
+/** Ingredients, one group per section. With `checked` they can be ticked off. */
 export function IngredientList({ dishId, ingredients, factor, checked, onToggle }: {
   dishId: string; ingredients: Ingredient[]; factor: number; checked?: string[]; onToggle?: (key: string) => void
 }) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {groupBySection(ingredients).map(({ section, items }, n) => (
         <div key={n}>
-          {section && <h3 className="pb-1 font-bold text-accent"><Bdi>{section}</Bdi></h3>}
-          <ul>
+          {section && <h3 className="px-4 pb-1.5 text-sub font-semibold text-muted"><Bdi>{section}</Bdi></h3>}
+          <ul className="list">
             {items.map((i) => {
               const key = checkKey(dishId, i)
               const done = checked?.includes(key)
               const row = (
                 <>
-                  <span className={`w-20 shrink-0 font-bold tabular-nums ${done ? 'line-through' : ''}`}>{formatAmount(i.amount, i.unit, factor)}</span>
-                  <span className={`min-w-0 flex-1 break-words ${done ? 'line-through' : ''}`}><Bdi>{i.name}</Bdi></span>
+                  <span className="w-20 shrink-0 font-semibold tabular-nums">{formatAmount(i.amount, i.unit, factor)}</span>
+                  <span className="min-w-0 flex-1 break-words"><Bdi>{i.name}</Bdi></span>
                 </>
               )
               return (
-                <li key={i.id} className="border-b border-line last:border-0">
+                <li key={i.id}>
                   {onToggle ? (
-                    <label className={`flex min-h-12 items-center gap-3 py-2 ${done ? 'text-muted' : ''}`}>
-                      <input type="checkbox" checked={!!done} onChange={() => onToggle(key)} className="size-6 shrink-0 accent-[var(--accent)]" />{row}
+                    <label className={`row tap ${done ? 'text-muted line-through' : ''}`}>
+                      <input type="checkbox" checked={!!done} onChange={() => onToggle(key)} className="check" />{row}
                     </label>
-                  ) : <div className="flex min-h-11 items-center gap-3 py-2">{row}</div>}
+                  ) : <div className="row min-h-12!">{row}</div>}
                 </li>
               )
             })}
@@ -66,50 +67,49 @@ export function IngredientList({ dishId, ingredients, factor, checked, onToggle 
   )
 }
 
-/** Step text with the scaled ingredients filled in. */
+/** Step text with the scaled ingredients filled in. An amount never breaks away from its unit. */
 export function StepText({ text, ingredients, factor }: { text: string; ingredients: Ingredient[]; factor: number }) {
   return (
     <bdi className="break-words whitespace-pre-line">
-      {parseStep(text, ingredients).map((p, i) =>
-        'text' in p ? p.text
-          : 'ingredient' in p ? <bdi key={i} className="font-bold text-accent">{formatIngredient(p.ingredient, factor)}</bdi>
-            : <span key={i} className="text-danger">(removed ingredient)</span>)}
+      {parseStep(text, ingredients).map((p, i) => {
+        if ('text' in p) return p.text
+        if (!('ingredient' in p)) return <span key={i} className="text-danger">(removed ingredient)</span>
+        const amount = formatAmount(p.ingredient.amount, p.ingredient.unit, factor)
+        return <bdi key={i} className="font-semibold">{amount && <><span className="whitespace-nowrap">{amount}</span> </>}{p.ingredient.name}</bdi>
+      })}
     </bdi>
   )
 }
 
 /** A dish used inside this one. Shows its live recipe, scaled to what is needed here. */
-export function LinkedRecipe({ link, parent, parentServings, checked, onToggle, startOpen = false }: {
-  link: Component; parent: Dish; parentServings: number; checked?: string[]; onToggle?: (key: string) => void; startOpen?: boolean
+export function LinkedRecipe({ link, parent, parentServings, checked, onToggle }: {
+  link: Component; parent: Dish; parentServings: number; checked?: string[]; onToggle?: (key: string) => void
 }) {
   const { dishMap } = useData()
-  const [open, setOpen] = useState(startOpen)
+  const [open, setOpen] = useState(false)
   const dish = dishMap.get(link.dishId)
   if (!dish) return null
   const servings = linkedServings(link, parent, parentServings)
   const items = linkedIngredients(link, dish)
-  const openDish = () => navigate(`/dish/${dish.id}?servings=${servings}`)
   return (
-    <div className="overflow-hidden rounded-2xl bg-surface shadow-card" data-linked={dish.id}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="press flex w-full items-center gap-3 text-left">
-        <div className="size-18 shrink-0 self-stretch"><Picture photo={dish.photo} look={dish.titleId} /></div>
-        <div className="min-w-0 flex-1 py-2">
-          <p className="font-semibold"><Bdi>{dish.name}</Bdi></p>
-          <p className="text-sm text-muted">{servingsText(servings)}{link.sections?.length ? <>, only <Bdi>{link.sections.map((s) => s || 'main part').join(', ')}</Bdi></> : null}</p>
-        </div>
-        <ChevronDown className={`mr-4 text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
+    <div className="space-y-4" data-linked={dish.id}>
+      <div className="list">
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="row">
+          <span className="min-w-0 flex-1">
+            <span className="block break-words"><Bdi>{dish.name}</Bdi></span>
+            <span className="block text-sub text-muted">{servingsText(servings)}{link.sections?.length ? <>, only <Bdi>{link.sections.map((s) => s || 'main part').join(', ')}</Bdi></> : null}</span>
+          </span>
+          <ChevronDown size={20} strokeWidth={2.2} className={`shrink-0 text-faint transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        </button>
+        {open && !items.length && <p className="row text-muted">{dish.ingredients.length ? 'The chosen sections no longer exist in this recipe.' : 'This dish has no recipe yet.'}</p>}
+        {open && <ActionRow onClick={() => navigate(`/dish/${dish.id}?servings=${servings}`)}>Open recipe</ActionRow>}
+      </div>
       {open && (
-        <div className="space-y-4 border-t border-line p-4">
-          {items.length ? <IngredientList dishId={dish.id} ingredients={items} factor={factorFor(dish, servings)} checked={checked} onToggle={onToggle} />
-            : <p className="text-muted">{dish.ingredients.length ? 'The chosen sections no longer exist in this recipe.' : 'This dish has no recipe yet.'}</p>}
-          {!link.sections?.length && dish.components.map((c) => (
-            <LinkedRecipe key={c.dishId} link={c} parent={dish} parentServings={servings} checked={checked} onToggle={onToggle} />
-          ))}
-          <Button kind="soft" className="w-full" onClick={openDish}>Open recipe</Button>
-        </div>
+        <>
+          {items.length > 0 && <IngredientList dishId={dish.id} ingredients={items} factor={factorFor(dish, servings)} checked={checked} onToggle={onToggle} />}
+          {!link.sections?.length && dish.components.map((c) => <LinkedRecipe key={c.dishId} link={c} parent={dish} parentServings={servings} checked={checked} onToggle={onToggle} />)}
+        </>
       )}
     </div>
   )
 }
-

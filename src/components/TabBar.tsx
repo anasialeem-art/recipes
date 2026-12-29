@@ -11,13 +11,13 @@ const TABS = [
 export function TabBar({ path }: { path: string }) {
   const active = TABS.find((t) => t.path === path)?.path ?? '/'
   return (
-    <nav className="pb-safe border-t border-line bg-surface">
+    <nav className="pb-safe">
       <div className="mx-auto flex max-w-xl">
         {TABS.map(({ path: p, label, Icon }) => (
           <button key={p} type="button" aria-current={path === p ? 'page' : undefined}
             onClick={() => (path === p ? window.scrollTo({ top: 0, behavior: 'smooth' }) : navigate(p))}
-            className={`press flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 text-[13px] font-semibold ${active === p ? 'text-accent' : 'text-muted'}`}>
-            <Icon size={25} strokeWidth={active === p ? 2.4 : 2} />{label}
+            className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-caption font-medium ${active === p ? 'text-accent' : 'text-muted'}`}>
+            <Icon size={24} strokeWidth={active === p ? 2.3 : 1.9} />{label}
           </button>
         ))}
       </div>

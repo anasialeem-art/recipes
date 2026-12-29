@@ -1,7 +1,7 @@
-import { Heart, Search, SearchX, X } from 'lucide-react'
+import { CircleX, Search } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
-import { DishGrid } from '../components/DishCard'
-import { Bdi, Button, Empty, IconButton, TopBar } from '../components/ui'
+import { DishList } from '../components/DishList'
+import { Bdi, Button, Empty, TopBar } from '../components/ui'
 import { useData } from '../lib/data'
 import { navigate } from '../lib/router'
 import { searchDishes } from '../lib/search'
@@ -18,24 +18,26 @@ export function SearchPage() {
   const change = (q: string) => { lastQuery = q; setQuery(q); window.scrollTo(0, 0) }
   return (
     <>
-      <header className="pt-safe sticky top-0 z-30 bg-bg/95 px-4 backdrop-blur">
-        <div className="relative py-3">
-          <Search size={21} className="absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
-          <input ref={input} autoFocus={!lastQuery} dir="auto" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" aria-label="Search dishes"
-            placeholder="Search in English or Arabic" value={query} onChange={(e) => change(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="field min-h-13! pr-12! pl-12!" />
-          {query && <IconButton label="Clear search" className="absolute! top-1/2 right-1 -translate-y-1/2" onClick={() => { change(''); input.current?.focus() }}><X size={20} /></IconButton>}
+      <header className="bar pt-safe sticky top-0 z-30">
+        <div className="px-4 py-2">
+          <label className="search pr-0!">
+            <Search size={18} className="shrink-0 text-muted" />
+            <input ref={input} autoFocus={!lastQuery} dir="auto" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" aria-label="Search dishes"
+              placeholder="Search in English or Arabic" value={query} onChange={(e) => change(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="input" />
+            {query && <button type="button" aria-label="Clear search" className="tap-text grid size-11 shrink-0 place-items-center text-muted" onClick={() => { change(''); input.current?.focus() }}><CircleX size={18} /></button>}
+          </label>
         </div>
       </header>
-      <main className="pb-6">
-        {results.length > 0 && <><p className="px-4 pb-3 text-muted" role="status">{plural(results.length, 'dish', 'dishes')}</p><DishGrid dishes={results} /></>}
+      <main className="pb-8">
+        {results.length > 0 && <><p className="px-8 pt-2 pb-2 text-sub text-muted" role="status">{plural(results.length, 'dish', 'dishes')}</p><DishList dishes={results} /></>}
         {query.trim() && !results.length && (
-          <Empty icon={<SearchX size={34} />} title="Nothing found">
+          <Empty title="Nothing found">
             <p>No dish matches <Bdi>{query.trim()}</Bdi>.</p>
-            <Button kind="soft" className="mt-4" onClick={() => navigate(`/new?name=${encodeURIComponent(query.trim())}`)}>Add it as a new dish</Button>
+            <Button kind="gray" className="mt-5" onClick={() => navigate(`/new?name=${encodeURIComponent(query.trim())}`)}>Add it as a new dish</Button>
           </Empty>
         )}
-        {!query.trim() && <Empty icon={<Search size={34} />} title="Find a dish">Arabic dishes also show up when you type their name in Latin letters, like koshari.</Empty>}
+        {!query.trim() && <Empty title="Find a dish">Arabic dishes also show up when you type their name in Latin letters, like koshari.</Empty>}
       </main>
     </>
   )
@@ -46,10 +48,9 @@ export function FavoritesPage() {
   const favorites = dishes.filter((d) => d.favorite).sort(byName)
   return (
     <>
-      <TopBar title="Favorites" />
-      <main className="pt-1 pb-6">
-        {favorites.length ? <DishGrid dishes={favorites} />
-          : <Empty icon={<Heart size={34} />} title="No favorites yet">Tap the heart on a dish to keep it here.</Empty>}
+      <TopBar title="Favorites" large />
+      <main className="pt-1 pb-8">
+        {favorites.length ? <DishList dishes={favorites} /> : <Empty title="No favorites yet">Tap the heart on a dish to keep it here.</Empty>}
       </main>
     </>
   )

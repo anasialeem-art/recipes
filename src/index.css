@@ -1,91 +1,221 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Quiet system colors: gray page, white groups, one blue for everything that can be tapped. */
 :root {
-  --bg: #f3f5f1;
+  --bg: #f2f2f7;
   --surface: #ffffff;
-  --surface-2: #e8ece5;
-  --line: rgb(23 32 26 / 0.12);
-  --text: #17201a;
-  --muted: #58645b;
-  --accent: #1f7a4d;
+  --fill: rgb(118 118 128 / 0.12);
+  --line: rgb(60 60 67 / 0.2);
+  --bar: #f8f8fb;
+  --text: #000000;
+  --muted: #65656a;
+  --faint: #b4b4ba;
+  --accent: #0060c7;
+  --accent-fill: #0066d6;
   --on-accent: #ffffff;
-  --accent-soft: #dcecdf;
-  --gold: #a86800;
-  --gold-soft: #fbeccb;
-  --danger: #bf2f2f;
-  --danger-soft: #f9dfdc;
-  --shadow: 0 1px 2px rgb(23 32 26 / 0.05), 0 6px 20px rgb(23 32 26 / 0.06);
+  --thumb: #ffffff;
+  --done: #1d7a34;
+  --gold: #a04c00;
+  --star: #ff9500;
+  --danger: #c9001a;
+  --danger-fill: #d70015;
+  --on: #34c759;
   color-scheme: light;
 }
 .dark {
-  --bg: #0f1411;
-  --surface: #19201b;
-  --surface-2: #262f29;
-  --line: rgb(232 240 234 / 0.12);
-  --text: #ecf1ed;
-  --muted: #a3afa6;
-  --accent: #6bd098;
-  --on-accent: #08210f;
-  --accent-soft: #1d3a29;
-  --gold: #f2bd52;
-  --gold-soft: #3b2f14;
-  --danger: #ff8b82;
-  --danger-soft: #43201e;
-  --shadow: none;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --fill: rgb(118 118 128 / 0.26);
+  --line: rgb(84 84 88 / 0.62);
+  --bar: #161617;
+  --text: #ffffff;
+  --muted: #a1a1a8;
+  --faint: #5b5b60;
+  --accent: #4ba3ff;
+  --accent-fill: #0a6cdf;
+  --thumb: #636368;
+  --done: #30d158;
+  --gold: #ffb340;
+  --star: #ff9f0a;
+  --danger: #ff6b63;
+  --danger-fill: #d70015;
+  --on: #30d158;
   color-scheme: dark;
+}
+/* Sheets float above the page. In the dark they are lighter, so their groups are too. */
+.dark .elevated { --bg: #1c1c1e; --surface: #2c2c2e; --bar: #1c1c1e; }
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
+  --color-fill: var(--fill);
   --color-line: var(--line);
   --color-text: var(--text);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-done: var(--done);
   --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  --color-star: var(--star);
   --color-danger: var(--danger);
-  --color-danger-soft: var(--danger-soft);
-  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --shadow-card: var(--shadow);
+  --color-danger-fill: var(--danger-fill);
+  --font-sans: "Inter Variable", "Vazirmatn Variable", system-ui, sans-serif;
+
+  /* The whole type scale. Tracking follows the size, as a system font does. */
+  --text-*: initial;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-note: 13px;
+  --text-note--line-height: 18px;
+  --text-sub: 15px;
+  --text-sub--line-height: 20px;
+  --text-sub--letter-spacing: -0.006em;
+  --text-body: 17px;
+  --text-body--line-height: 23px;
+  --text-body--letter-spacing: -0.013em;
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-title--letter-spacing: -0.017em;
+  --text-head: 26px;
+  --text-head--line-height: 32px;
+  --text-head--letter-spacing: -0.02em;
+  --text-large: 34px;
+  --text-large--line-height: 41px;
+  --text-large--letter-spacing: -0.022em;
+  --text-cook: 28px;
+  --text-cook--line-height: 39px;
+  --text-cook--letter-spacing: -0.018em;
 }
 
 @layer base {
   html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
-  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); overscroll-behavior-y: none; }
+  body {
+    background: var(--bg); color: var(--text); caret-color: var(--accent); overscroll-behavior-y: none;
+    font: 400 17px/23px var(--font-sans); letter-spacing: -0.013em; font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
+  }
   button, a, label { touch-action: manipulation; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  /* Names can be Arabic, the layout never is: isolated direction, always left. */
+  /* The blinking caret already shows where you type. */
+  input:not([type="checkbox"], [type="file"]):focus-visible, textarea:focus-visible { outline: none; }
+  /* Names can be Arabic, the layout never is: isolated direction, always left. Arabic letters join, so no tracking. */
   bdi { text-align: left; }
-  input, textarea, select { text-align: left; }
-  ::placeholder { color: var(--muted); opacity: .8; }
+  :lang(ar) { letter-spacing: 0; }
+  input, textarea, select { text-align: left; letter-spacing: inherit; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
 }
 
 @layer components {
-  .press { transition: transform .12s ease, opacity .12s ease; }
-  .press:active { transform: scale(.97); opacity: .85; }
-  .field { width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); padding: 11px 14px; font-size: 16px; }
-  .field:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 16px; font-weight: 600; font-size: 16px; }
+  /* A group of rows. Hairlines start where the text starts. */
+  .list { overflow: hidden; border-radius: 12px; background: var(--surface); }
+  .list > * + * { background: linear-gradient(var(--line), var(--line)) no-repeat 16px 0 / 100% 0.5px; }
+  .lifted { position: relative; z-index: 10; border-radius: 12px; background: var(--surface) !important; box-shadow: 0 6px 24px rgb(0 0 0 / 0.2); }
+  .row { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 12px; padding: 10px 16px; text-align: left; }
+  :is(button, a, label).row { transition: background-color 0.25s ease; }
+  :is(button, a, label.tap).row:active { background-color: var(--fill); transition-duration: 0s; }
+
+  /* Bars. Almost solid, because labels must stay readable over any text. */
+  .material { background: color-mix(in srgb, var(--bar) 96%, transparent); backdrop-filter: saturate(1.8) blur(20px); }
+  .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bar) 96%, transparent); backdrop-filter: saturate(1.8) blur(20px); box-shadow: 0 0.5px 0 var(--line); }
+  @supports (animation-timeline: scroll()) {
+    /* The bar appears once something scrolls under it, and the big title moves into it. */
+    .bar::before { opacity: 0; animation: appear linear both; animation-timeline: scroll(root); animation-range: 0 16px; }
+    .bar-large .bar-title { opacity: 0; animation: appear linear both; animation-timeline: scroll(root); animation-range: 26px 44px; }
+  }
+
+  .btn {
+    display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 8px; padding: 0 20px;
+    border-radius: 12px; font-weight: 600; transition: transform 0.16s var(--ease-out), opacity 0.16s ease;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.7; }
+  .tap-text { transition: opacity 0.16s ease; }
+  .tap-text:active { opacity: 0.35; }
+
+  /* 36 px to look at, 44 px to touch. */
+  .chip { position: relative; display: inline-flex; min-height: 36px; flex-shrink: 0; align-items: center; gap: 5px; padding: 0 14px; border-radius: 18px; background: var(--fill); font-size: 15px; line-height: 20px; font-weight: 500; transition: opacity 0.16s ease; }
+  .chip::after { content: ""; position: absolute; inset: -4px 0; }
+  .chip:active { opacity: 0.6; }
+  .chip[aria-pressed="true"] { background: var(--accent-fill); color: var(--on-accent); }
+
+  .segmented { position: relative; display: flex; padding: 2px; border-radius: 10px; background: var(--fill); }
+  .segmented > button { position: relative; min-height: 44px; flex: 1 1 0; border-radius: 8px; font-size: 14px; letter-spacing: -0.012em; font-weight: 500; }
+  .segmented > button[aria-pressed="true"] { font-weight: 600; }
+  .segmented-thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; border-radius: 8px; background: var(--thumb); box-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 2px 7px rgb(0 0 0 / 0.13); transition: transform 0.22s var(--ease-out); }
+
+  .switch { position: relative; width: 52px; height: 32px; flex-shrink: 0; border-radius: 16px; background: var(--fill); transition: background-color 0.2s ease; }
+  .switch::before { content: ""; position: absolute; inset: -8px 0; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); transition: transform 0.2s var(--ease-out); }
+  .switch[aria-checked="true"] { background: var(--on); }
+  .switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+  /* Controls inside a row have no frame of their own. */
+  .input { width: 100%; min-width: 0; min-height: 32px; background: transparent; }
+  textarea.input { display: block; resize: none; field-sizing: content; }
+  select.input {
+    appearance: none; width: auto; field-sizing: content; padding-right: 22px; text-overflow: ellipsis; color: var(--accent);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E") no-repeat right center;
+  }
+  select.input option, select.input optgroup { background: var(--surface); color: var(--text); }
+  .check {
+    appearance: none; display: grid; width: 24px; height: 24px; flex-shrink: 0; place-items: center; border: 1.5px solid var(--muted); border-radius: 12px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .check:checked { border-color: var(--accent-fill); background: var(--accent-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center; }
+  .search { display: flex; min-height: 44px; width: 100%; align-items: center; gap: 8px; padding: 0 12px; border-radius: 12px; background: var(--fill); text-align: left; }
+
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
+/* Arabic reaches further below the line than Latin. Outside the layers, so it wins over the size classes. */
+:is(h1, p):has(> bdi:lang(ar)):is(.text-large, .text-head) { line-height: 1.5; }
+
+@media (max-resolution: 1.5dppx) { .list > * + * { background-size: 100% 1px; } }
 
 @utility pt-safe { padding-top: env(safe-area-inset-top); }
 @utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 
-@keyframes fade { from { opacity: 0 } }
-@keyframes rise { from { transform: translateY(100%) } }
-.anim-fade { animation: fade .18s ease-out; }
-.anim-rise { animation: rise .26s cubic-bezier(.2,.9,.25,1); }
-@media (prefers-reduced-motion: reduce) { .anim-fade, .anim-rise { animation: none } .press { transition: none } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
-.placeholder { background: linear-gradient(145deg, oklch(.93 .045 var(--h)), oklch(.85 .075 var(--h))); color: oklch(.45 .09 var(--h)); }
-.plate { background: oklch(.985 .012 var(--h)); box-shadow: inset 0 0 0 5px oklch(.95 .03 var(--h)), 0 4px 14px oklch(.4 .06 var(--h) / .16); }
-.dark .placeholder { background: linear-gradient(145deg, oklch(.36 .05 var(--h)), oklch(.27 .04 var(--h))); color: oklch(.84 .08 var(--h)); }
-.dark .plate { background: oklch(.31 .035 var(--h)); box-shadow: inset 0 0 0 5px oklch(.37 .045 var(--h)); }
+/* Sheets, alerts and the update message. Transitions, so closing halfway through opening turns around smoothly.
+   They leave the way they came, a little faster. */
+.overlay[data-closing] { pointer-events: none; }
+.scrim { background: rgb(0 0 0 / 0.36); transition: opacity 0.3s var(--ease-out); }
+.dark .scrim { background: rgb(0 0 0 / 0.56); }
+.sheet { transition: transform 0.38s var(--ease-drawer), opacity 0.2s ease; }
+.alert { box-shadow: 0 12px 48px rgb(0 0 0 / 0.2); transition: transform 0.22s var(--ease-out), opacity 0.18s ease; }
+.toast { box-shadow: 0 6px 28px rgb(0 0 0 / 0.18); transition: transform 0.4s ease, opacity 0.4s ease; }
+[data-closing] .scrim { opacity: 0; transition-duration: 0.2s; }
+[data-closing] .sheet { transform: translateY(100%); transition-duration: 0.22s; }
+[data-closing] .alert { transform: scale(0.96); opacity: 0; transition-duration: 0.14s; }
+@starting-style {
+  .scrim { opacity: 0; }
+  .sheet { transform: translateY(100%); }
+  .alert { transform: scale(0.95); opacity: 0; }
+  .toast { transform: translateY(-120%); opacity: 0; }
+}
+/* Cook mode: how far along. */
+.bar-fill { transform-origin: left; transition: transform 0.25s var(--ease-out); }
+
+/* Less motion: things fade, nothing travels. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+  .segmented-thumb, .switch::after, .bar-fill { transition: none; }
+  [data-closing] .sheet { transform: none; opacity: 0; }
+  [data-closing] .alert { transform: none; }
+  @starting-style {
+    .sheet { transform: none; opacity: 0; }
+    .alert, .toast { transform: none; }
+  }
+}

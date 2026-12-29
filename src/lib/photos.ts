@@ -50,28 +50,20 @@ export async function removeUnusedPhotos(): Promise<void> {
   })
 }
 
-// A photo never changes once stored, so thumbnail URLs can be kept for the session.
-const thumbs = new Map<string, string>()
-export const forgetThumbs = () => { thumbs.forEach((u) => URL.revokeObjectURL(u)); thumbs.clear() }
-
-export function usePhoto(id: string | null, size: 'full' | 'thumb'): string | null {
+export function usePhoto(id: string): string | null {
   const [loaded, setLoaded] = useState<{ id: string; url: string } | null>(null)
   useEffect(() => {
-    if (!id || (size === 'thumb' && thumbs.has(id))) return
     let url: string | undefined
     let gone = false
     db.photos.get(id).then((p) => {
       if (!p || gone) return
-      url = URL.createObjectURL(p[size])
-      if (size === 'thumb') thumbs.set(id, url)
+      url = URL.createObjectURL(p.full)
       setLoaded({ id, url })
     })
     return () => {
       gone = true
-      if (url && size === 'full') URL.revokeObjectURL(url)
+      if (url) URL.revokeObjectURL(url)
     }
-  }, [id, size])
-  if (!id) return null
-  if (size === 'thumb' && thumbs.has(id)) return thumbs.get(id)!
+  }, [id])
   return loaded?.id === id ? loaded.url : null
 }

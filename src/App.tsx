@@ -56,7 +56,7 @@ function Shell() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <div key={path} className="flex-1">{page}</div>
-      <div ref={bottom} className="sticky bottom-0 z-40">{!cook && <TimerStrip safe={!bar} />}{bar && <TabBar path={path.split('?')[0]} />}</div>
+      <div ref={bottom} className="material sticky bottom-0 z-40 shadow-[0_-0.5px_0_var(--line)]">{!cook && <TimerStrip safe={!bar} />}{bar && <TabBar path={path.split('?')[0]} />}</div>
     </div>
   )
 }

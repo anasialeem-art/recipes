@@ -1,7 +1,7 @@
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { GripVertical } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 /** Vertical list that is reordered by dragging the handle of a row. */
@@ -25,9 +25,9 @@ export function Sortable<T>({ items, keyOf, onChange, render, label }: {
 function Item({ id, label, children }: { id: string; label: string; children: (handle: ReactNode) => ReactNode }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id })
   const handle = (
-    <button type="button" ref={setActivatorNodeRef} {...attributes} {...listeners} aria-label={`Move ${label}`} className="grid h-12 w-9 shrink-0 cursor-grab touch-none place-items-center text-muted"><GripVertical size={22} /></button>
+    <button type="button" ref={setActivatorNodeRef} {...attributes} {...listeners} aria-label={`Move ${label}`} className="grid h-12 w-11 shrink-0 cursor-grab touch-none place-items-center text-muted"><Menu size={20} strokeWidth={1.8} /></button>
   )
   return (
-    <div ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className={isDragging ? 'relative z-10 opacity-90' : ''}>{children(handle)}</div>
+    <div ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className={isDragging ? 'lifted' : ''}>{children(handle)}</div>
   )
 }

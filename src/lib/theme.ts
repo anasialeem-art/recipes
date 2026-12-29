@@ -16,7 +16,7 @@ export function storedTheme(): Theme {
 export function applyTheme(theme: Theme = storedTheme()) {
   const dark = theme === 'dark' || (theme === 'system' && query.matches)
   document.documentElement.classList.toggle('dark', dark)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f1411' : '#f3f5f1')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#f2f2f7')
 }
 query.addEventListener('change', () => applyTheme())
 

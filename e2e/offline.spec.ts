@@ -30,7 +30,7 @@ test('opens and works offline, with all 163 dishes under their titles', async ({
   await go(app, 'search')
   await app.getByLabel('Search dishes').fill('koshari')
   await expect(app.getByText('كشري', { exact: true })).toBeVisible()
-  expect(await app.evaluate(async () => (await document.fonts.load('400 16px "IBM Plex Sans Arabic"', 'كشري')).map((f) => f.status))).toContain('loaded')
+  expect(await app.evaluate(async () => (await document.fonts.load('400 16px "Vazirmatn Variable"', 'كشري')).map((f) => f.status))).toContain('loaded')
 
   // Scaling, and saving something.
   await go(app, 'dish/creme-caramel')

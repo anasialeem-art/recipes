@@ -19,6 +19,8 @@ async function touchDrag(page: Page, from: Locator, to: Locator) {
     await page.waitForTimeout(16)
   }
   await touch('touchEnd')
+  // For 50 ms after a drop, dnd-kit swallows clicks, so that letting go does not press anything.
+  await page.waitForTimeout(150)
   await cdp.detach()
 }
 

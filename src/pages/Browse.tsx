@@ -1,10 +1,9 @@
-import { ChevronRight, Plus, SearchX } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useState } from 'react'
-import { DishGrid } from '../components/DishCard'
+import { DishList } from '../components/DishList'
 import { FilterBar } from '../components/FilterBar'
-import { Picture } from '../components/Picture'
 import { Surprise } from '../components/Surprise'
-import { Button, Empty, IconButton, NotFound, TopBar } from '../components/ui'
+import { Button, Empty, IconButton, LinkRow, NotFound, TextButton, TopBar } from '../components/ui'
 import { useData } from '../lib/data'
 import { matches, type Filters } from '../lib/filters'
 import { navigate } from '../lib/router'
@@ -19,19 +18,13 @@ export function GroupPage({ id }: { id: string }) {
   if (!group) return <NotFound />
   return (
     <>
-      <TopBar title={group.name} backTo="/" />
-      <main className="space-y-3 px-4 pt-1 pb-6">
-        {titles.filter((t) => t.groupId === id).map((t) => (
-          <button key={t.id} type="button" onClick={() => navigate(`/title/${t.id}`)} data-title={t.id}
-            className="press flex w-full items-center gap-4 overflow-hidden rounded-2xl bg-surface pr-3 text-left shadow-card">
-            <div className="size-24 shrink-0 overflow-hidden"><Picture photo={dishes.find((d) => d.titleId === t.id && d.photo)?.photo ?? null} look={t.id} /></div>
-            <div className="min-w-0 flex-1">
-              <p className="text-lg font-bold">{t.name}</p>
-              <p className="text-muted">{plural(dishes.filter((d) => d.titleId === t.id).length, 'dish', 'dishes')}</p>
-            </div>
-            <ChevronRight className="text-muted" />
-          </button>
-        ))}
+      <TopBar title={group.name} backTo="/" large />
+      <main className="px-4 pt-1 pb-8">
+        <div className="list">
+          {titles.filter((t) => t.groupId === id).map((t) => (
+            <LinkRow key={t.id} data-title={t.id} value={dishes.filter((d) => d.titleId === t.id).length} onClick={() => navigate(`/title/${t.id}`)}>{t.name}</LinkRow>
+          ))}
+        </div>
       </main>
     </>
   )
@@ -50,18 +43,18 @@ export function TitlePage({ id }: { id: string }) {
   const change = (f: Filters) => { remembered.set(id, f); setFilters(f) }
   return (
     <>
-      <TopBar title={title.name} backTo={`/group/${title.groupId}`}>
-        <IconButton label="Add dish" onClick={() => navigate(`/new?title=${id}`)}><Plus /></IconButton>
+      <TopBar title={title.name} backTo={`/group/${title.groupId}`} large>
+        <IconButton label="Add dish" onClick={() => navigate(`/new?title=${id}`)}><Plus size={27} /></IconButton>
       </TopBar>
-      <main className="pb-6">
+      <main className="pb-8">
         <FilterBar dishes={all} filters={filters} onChange={change} />
-        <div className="flex items-center justify-between px-4 pb-3">
-          <p className="text-muted" role="status">{plural(shown.length, 'dish', 'dishes')}</p>
-          <Surprise dishes={shown} className="min-h-11! rounded-full! px-4! text-[15px]!" />
+        <div className="flex items-center justify-between pr-1 pl-8">
+          <p className="text-sub text-muted" role="status">{plural(shown.length, 'dish', 'dishes')}</p>
+          <Surprise dishes={shown}>{(roll) => <TextButton className="text-sub" disabled={!shown.length} onClick={roll}>Surprise me</TextButton>}</Surprise>
         </div>
-        {shown.length ? <DishGrid dishes={shown} /> : (
-          <Empty icon={<SearchX size={34} />} title={all.length ? 'No dish fits these filters' : 'No dishes yet'}>
-            {all.length ? <Button kind="soft" className="mt-4" onClick={() => change({})}>Clear filters</Button>
+        {shown.length ? <DishList dishes={shown} /> : (
+          <Empty title={all.length ? 'No dish fits these filters' : 'No dishes yet'}>
+            {all.length ? <Button kind="gray" className="mt-4" onClick={() => change({})}>Clear filters</Button>
               : <Button className="mt-4" onClick={() => navigate(`/new?title=${id}`)}>Add dish</Button>}
           </Empty>
         )}

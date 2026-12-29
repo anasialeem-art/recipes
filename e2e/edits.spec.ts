@@ -75,11 +75,6 @@ test('photos are added to a dish and to the cook log, and stored compressed', as
     expect(p.full.type).toBe('image/webp')
     expect(p.thumb.size).toBeLessThanOrEqual(p.full.size)
   }
-
-  // The list shows it too.
-  await go(page, 'title/desserts')
-  await expect(pictures).toHaveCount(1)
-  await expect.poll(sizes).toEqual([[480, 360]])
 })
 
 test('a file that is not a photo is refused', async ({ page, host }) => {

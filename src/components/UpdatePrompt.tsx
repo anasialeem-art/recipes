@@ -11,11 +11,9 @@ export function UpdatePrompt() {
   }, [ready, setReady])
   if (!ready && !needRefresh) return null
   return (
-    <div role="status" className="anim-fade fixed inset-x-4 top-[calc(env(safe-area-inset-top)+12px)] z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-text px-4 py-3 text-bg shadow-xl">
-      <p className="flex-1 font-semibold">{needRefresh ? 'A new version is ready.' : 'Ready to work offline.'}</p>
-      {needRefresh && (
-        <button onClick={() => updateServiceWorker(true)} className="press min-h-11 rounded-xl bg-accent px-4 font-semibold text-on-accent">Reload</button>
-      )}
+    <div role="status" className="toast elevated fixed inset-x-4 top-[calc(env(safe-area-inset-top)+8px)] z-[60] mx-auto flex min-h-13 max-w-md items-center gap-3 rounded-[16px] bg-surface pr-1.5 pl-4">
+      <p className="flex-1 font-medium">{needRefresh ? 'A new version is ready.' : 'Ready to work offline.'}</p>
+      {needRefresh && <button type="button" onClick={() => updateServiceWorker(true)} className="btn min-h-11 bg-accent-fill px-4 text-on-accent">Reload</button>}
     </div>
   )
 }

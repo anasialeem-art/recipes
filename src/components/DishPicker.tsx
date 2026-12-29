@@ -1,9 +1,9 @@
+import { Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useData } from '../lib/data'
 import { wouldBeCircular } from '../lib/links'
 import { searchDishes } from '../lib/search'
 import type { Dish } from '../lib/types'
-import { Picture } from './Picture'
 import { Sheet } from './Sheet'
 import { Bdi } from './ui'
 
@@ -15,15 +15,14 @@ export function DishPicker({ open, onClose, dish, onPick }: { open: boolean; onC
   const found = useMemo(() => (query.trim() ? searchDishes(dishes, query) : [...dishes].sort((a, b) => a.name.localeCompare(b.name))), [dishes, query])
   return (
     <Sheet open={open} onClose={onClose} title="Link a recipe">
-      <input autoFocus dir="auto" className="field" placeholder="Search dishes" aria-label="Search dishes to link" value={query} onChange={(e) => setQuery(e.target.value)} />
-      <ul className="h-[55dvh] overflow-y-auto pt-3">
+      <label className="search"><Search size={18} className="shrink-0 text-muted" /><input autoFocus dir="auto" className="input" placeholder="Search dishes" aria-label="Search dishes to link" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+      <ul className="list mt-4 h-[55dvh] overflow-y-auto!">
         {found.filter((d) => d.id !== dish.id).map((d) => {
           const why = linked.has(d.id) ? 'Already linked' : wouldBeCircular(dishMap, dish.id, d.id) ? 'Already uses this dish' : null
           return (
             <li key={d.id}>
-              <button type="button" disabled={!!why} onClick={() => { onPick(d.id); setQuery(''); onClose() }} className="press flex min-h-16 w-full items-center gap-3 py-1.5 text-left disabled:opacity-45">
-                <div className="size-13 shrink-0 overflow-hidden rounded-xl"><Picture photo={d.photo} look={d.titleId} /></div>
-                <span className="min-w-0"><span className="block font-semibold"><Bdi>{d.name}</Bdi></span><span className="text-sm text-muted">{why ?? titleMap.get(d.titleId)?.name}</span></span>
+              <button type="button" disabled={!!why} onClick={() => { onPick(d.id); setQuery(''); onClose() }} className="row disabled:opacity-40">
+                <span className="min-w-0"><span className="block"><Bdi>{d.name}</Bdi></span><span className="block text-sub text-muted">{why ?? titleMap.get(d.titleId)?.name}</span></span>
               </button>
             </li>
           )

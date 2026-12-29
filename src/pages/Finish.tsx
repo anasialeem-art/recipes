@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { PhotoPicker } from '../components/PhotoPicker'
 import { StarPicker } from '../components/Stars'
-import { Bdi, Button, NotFound, TopBar } from '../components/ui'
+import { Bdi, Button, Field, Group, NotFound, Switch, TopBar } from '../components/ui'
 import { finishCooking } from '../lib/cooking'
 import { useData } from '../lib/data'
 import { db } from '../lib/db'
@@ -9,7 +9,6 @@ import { useDraft } from '../lib/drafts'
 import { back } from '../lib/router'
 import type { Dish } from '../lib/types'
 import { localDate, uid } from '../lib/util'
-import { Labeled } from './Editor'
 
 interface FinishForm { rating: number | null; note: string; photo: string | null; date: string; asDishPhoto: boolean }
 
@@ -47,20 +46,19 @@ function FinishFormView({ dish, initial }: { dish: Dish; initial: FinishForm }) 
   return (
     <>
       <TopBar title="Finish cooking" backTo={`/dish/${dish.id}`} />
-      <main className="space-y-7 px-4 pt-2 pb-[calc(24px+env(safe-area-inset-bottom))]">
-        <p className="text-2xl font-bold"><Bdi>{dish.name}</Bdi></p>
-        <section><h2 className="pb-1 text-lg font-bold">How was it?</h2><StarPicker value={form.rating} onChange={(rating) => set({ rating })} /></section>
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold">Photo</h2>
-          <PhotoPicker photo={form.photo} look={dish.titleId} onChange={(photo) => set({ photo })} />
-          {form.photo && (
-            <label className="flex min-h-12 items-center gap-3"><input type="checkbox" className="size-6 accent-[var(--accent)]" checked={form.asDishPhoto} onChange={(e) => set({ asDishPhoto: e.target.checked })} />Use as the photo of this dish</label>
-          )}
-        </section>
-        <Labeled text="Note for next time"><textarea dir="auto" className="field field-sizing-content min-h-28" value={form.note} onChange={(e) => set({ note: e.target.value })} /></Labeled>
-        <Labeled text="Date"><input type="date" className="field" max={localDate()} value={form.date} onChange={(e) => set({ date: e.target.value })} /></Labeled>
-        {error && <p role="alert" className="font-semibold text-danger">{error}</p>}
-        <Button className="min-h-15! w-full" disabled={saving} onClick={save}>Save to cook log</Button>
+      <main className="space-y-7 px-4 pt-3 pb-[calc(24px+env(safe-area-inset-bottom))]">
+        <p className="px-4 text-head font-bold break-words"><Bdi>{dish.name}</Bdi></p>
+        <Group title="How was it?"><div className="px-3 py-2"><StarPicker value={form.rating} onChange={(rating) => set({ rating })} /></div></Group>
+        <Group>
+          <Field stack text="Note for next time"><textarea dir="auto" className="input min-h-18" value={form.note} onChange={(e) => set({ note: e.target.value })} /></Field>
+          <Field text="Date"><input type="date" className="input w-auto! flex-none text-accent" max={localDate()} value={form.date} onChange={(e) => set({ date: e.target.value })} /></Field>
+        </Group>
+        <Group title="Photo">
+          <PhotoPicker photo={form.photo} onChange={(photo) => set({ photo })} />
+          {form.photo && <div className="row"><span className="flex-1">Use as the photo of this dish</span><Switch label="Use as the photo of this dish" on={form.asDishPhoto} onChange={(asDishPhoto) => set({ asDishPhoto })} /></div>}
+        </Group>
+        {error && <p role="alert" className="px-4 text-danger">{error}</p>}
+        <Button className="w-full" disabled={saving} onClick={save}>Save to cook log</Button>
       </main>
     </>
   )

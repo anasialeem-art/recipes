@@ -1,11 +1,11 @@
-import { Heading, Link2, Plus, Timer, Trash2, X } from 'lucide-react'
+import { Minus } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { DishPicker } from '../components/DishPicker'
 import { PhotoPicker } from '../components/PhotoPicker'
 import { StepText } from '../components/Recipe'
 import { Confirm } from '../components/Sheet'
 import { Sortable } from '../components/Sortable'
-import { Bdi, Button, Chip, IconButton, NotFound, TopBar } from '../components/ui'
+import { ActionRow, Bdi, Button, Chip, Field, Group, NotFound, Segmented, Switch, TextButton, TopBar } from '../components/ui'
 import { useData } from '../lib/data'
 import { db } from '../lib/db'
 import { deleteDish, updateDish } from '../lib/dishes'
@@ -93,110 +93,116 @@ function Editor({ draftKey, initial, restored, toRecipe, onDiscard }: { draftKey
   return (
     <>
       <TopBar title={isNew ? 'New dish' : 'Edit dish'} backTo={isNew ? '/' : `/dish/${dish.id}`}>
-        {dirty && <button type="button" onClick={() => setAsk('discard')} className="press min-h-12 px-3 font-semibold text-danger">Discard</button>}
+        {dirty && <TextButton onClick={() => setAsk('discard')} className="text-danger!">Discard</TextButton>}
       </TopBar>
-      <main className="space-y-8 px-4 pt-2 pb-8">
-        {restored && <p role="status" className="rounded-2xl bg-gold-soft p-4 font-semibold">Your unsaved draft is back. Save it or discard it.</p>}
+      <main className="px-4 pt-3">
+        <div className="space-y-7 pb-8">
+          {restored && <p role="status" className="px-4 text-sub text-muted">Your unsaved draft is back. Save it or discard it.</p>}
 
-        <Block title="Photo"><PhotoPicker photo={dish.photo} look={dish.titleId} onChange={(photo) => set({ photo })} /></Block>
+          <Group>
+            <Field stack text="Name"><input dir="auto" className="input" value={dish.name} onChange={(e) => set({ name: e.target.value })} /></Field>
+            {isNew && arabic && (
+              <Field stack text="Name in Latin letters, only used for search">
+                <input className="input" autoCapitalize="none" placeholder="koshari" value={form.latin} onChange={(e) => { const latin = e.target.value; setForm((f) => ({ ...f, latin })) }} />
+              </Field>
+            )}
+            <Field text="Belongs to">
+              <select className="input max-w-46" value={dish.titleId} onChange={(e) => set({ titleId: e.target.value })}>
+                <option value="" disabled>Choose</option>
+                {groups.map((g) => <optgroup key={g.id} label={g.name}>{titles.filter((t) => t.groupId === g.id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</optgroup>)}
+              </select>
+            </Field>
+            <Field text="Cuisine">
+              <select className="input max-w-46" value={dish.cuisine} onChange={(e) => set({ cuisine: e.target.value })}>
+                {cuisines.map((c) => <option key={c} value={c}>{label(c)}</option>)}
+              </select>
+            </Field>
+            <div className="row"><span className="flex-1">Favorite</span><Switch label="Favorite" on={dish.favorite} onChange={(favorite) => set({ favorite })} /></div>
+          </Group>
 
-        <Block title="About">
-          <Labeled text="Name"><input dir="auto" className="field" value={dish.name} onChange={(e) => set({ name: e.target.value })} /></Labeled>
-          {isNew && arabic && (
-            <Labeled text="Name in Latin letters, only used for search">
-              <input className="field" autoCapitalize="none" placeholder="koshari" value={form.latin} onChange={(e) => { const latin = e.target.value; setForm((f) => ({ ...f, latin })) }} />
-            </Labeled>
-          )}
-          <Labeled text="Belongs to">
-            <select className="field" value={dish.titleId} onChange={(e) => set({ titleId: e.target.value })}>
-              <option value="" disabled>Choose</option>
-              {groups.map((g) => <optgroup key={g.id} label={g.name}>{titles.filter((t) => t.groupId === g.id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</optgroup>)}
-            </select>
-          </Labeled>
-          <Choices text="Time" values={[...TIMES]} on={[dish.time]} onTap={(v) => set({ time: v as Dish['time'] })} />
-          <Choices text="Cuisine" values={cuisines} on={[dish.cuisine]} onTap={(v) => set({ cuisine: v })} />
-          <Choices text="Protein" values={[...new Set([...VALUES.proteins, ...dish.proteins])]} on={dish.proteins} onTap={(v) => set({ proteins: toggle(dish.proteins, v) })} />
-          <Choices text="Carb" values={[...new Set([...VALUES.carbs, ...dish.carbs])]} on={dish.carbs} onTap={(v) => set({ carbs: toggle(dish.carbs, v) })} />
-          <Choices text="Status" values={[...STATUSES]} on={[dish.status]} onTap={(v) => set({ status: v as Dish['status'] })} />
-          <Choices text="Favorite" values={['yes', 'no']} on={[dish.favorite ? 'yes' : 'no']} onTap={(v) => set({ favorite: v === 'yes' })} />
-          <Labeled text="Servings the recipe is written for"><NumberField value={dish.baseServings || null} onChange={(n) => set({ baseServings: n ?? 0 })} /></Labeled>
-        </Block>
+          <Group>
+            <div className="space-y-2 px-4 pt-3 pb-4"><p className="text-note text-muted">Time</p>
+              <Segmented label="Time" options={TIMES.map((t) => ({ value: t, text: label(t) }))} value={dish.time} onChange={(time) => set({ time })} /></div>
+            <div className="space-y-2 px-4 pt-3 pb-4"><p className="text-note text-muted">Status</p>
+              <Segmented label="Status" options={STATUSES.map((t) => ({ value: t, text: label(t) }))} value={dish.status} onChange={(status) => set({ status })} /></div>
+            <Choices text="Protein" values={[...new Set([...VALUES.proteins, ...dish.proteins])]} on={dish.proteins} onTap={(v) => set({ proteins: toggle(dish.proteins, v) })} />
+            <Choices text="Carb" values={[...new Set([...VALUES.carbs, ...dish.carbs])]} on={dish.carbs} onTap={(v) => set({ carbs: toggle(dish.carbs, v) })} />
+          </Group>
 
-        <Block title="Ingredients" id="ingredients">
-          <div className="space-y-2">
+          <Group title="Ingredients" id="ingredients">
+            <Field text="Servings the recipe is written for"><NumberField className="w-14! flex-none text-right! text-accent" value={dish.baseServings || null} onChange={(n) => set({ baseServings: n ?? 0 })} /></Field>
             <Sortable items={rows} keyOf={(r) => r.key} onChange={(next) => setRows(() => next)} label="ingredient row" render={(r, handle) => (
-              r.kind === 'section' ? (
-                <div className="flex items-center gap-1 rounded-2xl bg-accent-soft p-2 pl-0">
-                  {handle}
-                  <input dir="auto" className="field font-bold" placeholder="Section, like Sauce" aria-label="Section name" value={r.name} onChange={(e) => editRow(r.key, { name: e.target.value })} />
-                  <IconButton label="Remove section heading" className="text-muted" onClick={() => setForm((f) => removeRow(f, r.key))}><X size={20} /></IconButton>
-                </div>
-              ) : (
-                <div className="flex items-center gap-1 rounded-2xl bg-surface p-2 pl-0 shadow-card" data-row={r.id}>
-                  {handle}
-                  <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
-                    <input dir="auto" className="field col-span-2" placeholder="Ingredient" aria-label="Ingredient name" value={r.name} onChange={(e) => editRow(r.key, { name: e.target.value })} />
-                    <input className="field" inputMode="decimal" placeholder="Amount" aria-label="Amount" value={r.amount} onChange={(e) => editRow(r.key, { amount: e.target.value })} />
-                    <select className="field" aria-label="Unit" value={r.unit ?? ''} onChange={(e) => editRow(r.key, { unit: e.target.value || null })}>
-                      {UNITS.map((u) => <option key={u.one} value={u.value ?? ''}>{u.one}</option>)}
-                      {r.unit && !UNITS.some((u) => u.value === r.unit) && <option value={r.unit}>{r.unit}</option>}
-                    </select>
-                  </div>
-                  <IconButton label="Remove ingredient" className="text-muted" onClick={() => setForm((f) => removeRow(f, r.key))}><X size={20} /></IconButton>
+              <div className="flex items-center py-1 pr-1" data-row={r.kind === 'item' ? r.id : undefined}>
+                <RemoveButton label={r.kind === 'section' ? 'Remove section heading' : 'Remove ingredient'} onClick={() => setForm((f) => removeRow(f, r.key))} />
+                {r.kind === 'section'
+                  ? <input dir="auto" className="input min-h-11! flex-1 font-semibold" placeholder="Section, like Sauce" aria-label="Section name" value={r.name} onChange={(e) => editRow(r.key, { name: e.target.value })} />
+                  : (
+                    <div className="min-w-0 flex-1">
+                      <input dir="auto" className="input min-h-11!" placeholder="Ingredient" aria-label="Ingredient name" value={r.name} onChange={(e) => editRow(r.key, { name: e.target.value })} />
+                      <div className="-mt-2 flex gap-3 text-muted">
+                        <input className="input w-20! min-h-11!" inputMode="decimal" placeholder="Amount" aria-label="Amount" value={r.amount} onChange={(e) => editRow(r.key, { amount: e.target.value })} />
+                        <select className="input min-h-11! min-w-16" aria-label="Unit" value={r.unit ?? ''} onChange={(e) => editRow(r.key, { unit: e.target.value || null })}>
+                          {UNITS.map((u) => <option key={u.one} value={u.value ?? ''}>{u.one}</option>)}
+                          {r.unit && !UNITS.some((u) => u.value === r.unit) && <option value={r.unit}>{r.unit}</option>}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+                {handle}
+              </div>
+            )} />
+            <ActionRow onClick={() => addRow('item')}>Add ingredient</ActionRow>
+            <ActionRow onClick={() => addRow('section')}>Add section</ActionRow>
+          </Group>
+
+          <section>
+            <h2 className="px-4 pb-2 text-title font-semibold">Steps</h2>
+            <div className="space-y-3">
+              <Sortable items={dish.steps} keyOf={(s) => s.id} onChange={(steps) => set({ steps })} label="step" render={(s, handle, i) => (
+                <StepEditor step={s} number={i + 1} handle={handle} ingredients={ingredients} onChange={(c) => editStep(s.id, c)} onRemove={() => set({ steps: dish.steps.filter((x) => x.id !== s.id) })} />
+              )} />
+              <div className="list"><ActionRow onClick={() => set({ steps: [...dish.steps, { id: uid(), text: '', timerMinutes: null }] })}>Add step</ActionRow></div>
+            </div>
+          </section>
+
+          <Group title="Linked recipes" note="Dishes used inside this one, like a sauce. They always show their current recipe.">
+            {dish.components.map((c) => {
+              const d = dishMap.get(c.dishId)
+              const sections = d ? sectionsOf(d) : []
+              return (
+                <div key={c.dishId}>
+                  <div className="flex items-center py-1 pr-4"><RemoveButton label="Remove link" onClick={() => set({ components: dish.components.filter((x) => x !== c) })} /><p className="min-w-0 flex-1">{d ? <Bdi>{d.name}</Bdi> : 'Deleted dish'}</p></div>
+                  <div className="pl-9"><Field text="Servings needed. Leave empty for the same as this dish."><NumberField className="w-14! flex-none text-right! text-accent" placeholder="same" value={c.servings ?? null} onChange={(n) => editLink(c.dishId, { servings: n ?? undefined })} /></Field></div>
+                  {(sections.length > 1 || !!c.sections?.length) && (
+                    <div className="pr-4 pb-4 pl-13"><p className="pb-2.5 text-note text-muted">Use only these sections, or none for all</p>
+                      <div className="flex flex-wrap gap-x-2 gap-y-2.5">{[...new Set([...sections, ...(c.sections ?? [])])].map((s) => (
+                        <Chip key={s} on={!!c.sections?.includes(s)} onClick={() => { const n = toggle(c.sections ?? [], s); editLink(c.dishId, { sections: n.length ? n : undefined }) }}><Bdi>{s || 'Main part'}</Bdi></Chip>
+                      ))}</div></div>
+                  )}
                 </div>
               )
-            )} />
-          </div>
-          <div className="flex gap-3">
-            <Button kind="soft" className="flex-1 px-3!" onClick={() => addRow('item')}><Plus size={20} />Ingredient</Button>
-            <Button kind="plain" className="flex-1 px-3!" onClick={() => addRow('section')}><Heading size={19} />Section</Button>
-          </div>
-        </Block>
-
-        <Block title="Steps">
-          <div className="space-y-3">
-            <Sortable items={dish.steps} keyOf={(s) => s.id} onChange={(steps) => set({ steps })} label="step" render={(s, handle, i) => (
-              <StepEditor step={s} number={i + 1} handle={handle} ingredients={ingredients} onChange={(c) => editStep(s.id, c)} onRemove={() => set({ steps: dish.steps.filter((x) => x.id !== s.id) })} />
-            )} />
-          </div>
-          <Button kind="soft" className="w-full" onClick={() => set({ steps: [...dish.steps, { id: uid(), text: '', timerMinutes: null }] })}><Plus size={20} />Step</Button>
-        </Block>
-
-        <Block title="Linked recipes">
-          <p className="text-muted">Dishes used inside this one, like a sauce. They always show their current recipe.</p>
-          {dish.components.map((c) => {
-            const d = dishMap.get(c.dishId)
-            const sections = d ? sectionsOf(d) : []
-            return (
-              <div key={c.dishId} className="space-y-3 rounded-2xl bg-surface p-4 shadow-card">
-                <div className="flex items-center"><p className="min-w-0 flex-1 text-lg font-semibold">{d ? <Bdi>{d.name}</Bdi> : 'Deleted dish'}</p>
-                  <IconButton label="Remove link" className="-my-2 -mr-2 text-muted" onClick={() => set({ components: dish.components.filter((x) => x !== c) })}><X size={20} /></IconButton></div>
-                <Labeled text="Servings needed. Leave empty for the same as this dish."><NumberField value={c.servings ?? null} onChange={(n) => editLink(c.dishId, { servings: n ?? undefined })} /></Labeled>
-                {(sections.length > 1 || c.sections?.length) && (
-                  <div><p className="pb-2 text-muted">Use only these sections, or none for all</p>
-                    <div className="flex flex-wrap gap-2">{[...new Set([...sections, ...(c.sections ?? [])])].map((s) => (
-                      <Chip key={s} on={!!c.sections?.includes(s)} onClick={() => { const n = toggle(c.sections ?? [], s); editLink(c.dishId, { sections: n.length ? n : undefined }) }}><Bdi>{s || 'Main part'}</Bdi></Chip>
-                    ))}</div></div>
-                )}
-              </div>
-            )
-          })}
-          <Button kind="soft" className="w-full" onClick={() => setPicking(true)}><Link2 size={20} />Link a recipe</Button>
+            })}
+            <ActionRow onClick={() => setPicking(true)}>Link a recipe</ActionRow>
+          </Group>
           <DishPicker open={picking} onClose={() => setPicking(false)} dish={dish} onPick={(dishId) => set({ components: [...dish.components, { dishId }] })} />
-        </Block>
 
-        <Block title="Notes and source">
-          <Labeled text="Notes"><textarea dir="auto" className="field field-sizing-content min-h-28" value={dish.notes} onChange={(e) => set({ notes: e.target.value })} /></Labeled>
-          <Labeled text="Source"><input dir="auto" className="field" placeholder="Name of the cook, book or site" value={dish.source?.name ?? ''} onChange={(e) => set({ source: { name: e.target.value, url: dish.source?.url ?? null } })} /></Labeled>
-          <Labeled text="Link to the source"><input className="field" type="url" inputMode="url" placeholder="https://" value={dish.source?.url ?? ''} onChange={(e) => set({ source: { name: dish.source?.name ?? '', url: e.target.value || null } })} /></Labeled>
-        </Block>
+          <Group title="Notes and source">
+            <Field stack text="Notes"><textarea dir="auto" className="input min-h-18" value={dish.notes} onChange={(e) => set({ notes: e.target.value })} /></Field>
+            <Field stack text="Source"><input dir="auto" className="input" placeholder="Name of the cook, book or site" value={dish.source?.name ?? ''} onChange={(e) => set({ source: { name: e.target.value, url: dish.source?.url ?? null } })} /></Field>
+            <Field stack text="Link to the source"><input className="input" type="url" inputMode="url" placeholder="https://" value={dish.source?.url ?? ''} onChange={(e) => set({ source: { name: dish.source?.name ?? '', url: e.target.value || null } })} /></Field>
+          </Group>
 
-        {!isNew && <Button kind="danger" className="w-full" onClick={() => setAsk('delete')}><Trash2 size={20} />Delete dish</Button>}
+          <Group title="Photo"><PhotoPicker photo={dish.photo} onChange={(photo) => set({ photo })} /></Group>
 
-        <div className="sticky bottom-[calc(var(--bar-h,0px)+12px)] z-20 space-y-2 pb-[env(safe-area-inset-bottom)]">
-          {error && <p role="alert" className="rounded-2xl bg-danger-soft p-4 font-semibold text-danger shadow-lg">{error}</p>}
-          {dirty && <Button className="w-full shadow-lg" onClick={save}>Save</Button>}
+          {!isNew && <Group><ActionRow danger onClick={() => setAsk('delete')}>Delete dish</ActionRow></Group>}
         </div>
+
+        {(error || dirty) && (
+          <div className="material sticky bottom-(--bar-h) z-20 -mx-4 space-y-2 px-4 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] shadow-[0_-0.5px_0_var(--line)]">
+            {error && <p role="alert" className="text-sub font-medium text-danger">{error}</p>}
+            {dirty && <Button className="w-full" onClick={save}>Save</Button>}
+          </div>
+        )}
       </main>
 
       <Confirm open={ask === 'discard'} onClose={() => setAsk(null)} title="Discard your changes?" action="Discard" danger onConfirm={async () => { await finish(); onDiscard() }}>
@@ -211,20 +217,21 @@ function Editor({ draftKey, initial, restored, toRecipe, onDiscard }: { draftKey
   )
 }
 
-function Block({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
-  return <section id={id} className="scroll-mt-16 space-y-4"><h2 className="text-xl font-bold">{title}</h2>{children}</section>
-}
-
-export function Labeled({ text, children }: { text: string; children: ReactNode }) {
-  return <label className="block"><span className="block pb-1.5 text-muted">{text}</span>{children}</label>
-}
-
 function Choices({ text, values, on, onTap }: { text: string; values: string[]; on: string[]; onTap: (v: string) => void }) {
   return (
-    <div role="group" aria-label={text}>
-      <p className="pb-1.5 text-muted">{text}</p>
-      <div className="flex flex-wrap gap-2">{values.map((v) => <Chip key={v} on={on.includes(v)} onClick={() => onTap(v)}>{label(v)}</Chip>)}</div>
+    <div role="group" aria-label={text} className="px-4 pt-3 pb-4">
+      <p className="pb-2.5 text-note text-muted">{text}</p>
+      <div className="flex flex-wrap gap-x-2 gap-y-2.5">{values.map((v) => <Chip key={v} on={on.includes(v)} onClick={() => onTap(v)}>{label(v)}</Chip>)}</div>
     </div>
+  )
+}
+
+/** The red minus in front of a row that can be removed. */
+function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button type="button" aria-label={label} onClick={onClick} className="tap-text grid h-12 w-13 shrink-0 place-items-center">
+      <span className="grid size-5.5 place-items-center rounded-full bg-danger-fill text-white"><Minus size={15} strokeWidth={3.4} /></span>
+    </button>
   )
 }
 
@@ -232,7 +239,7 @@ function Choices({ text, values, on, onTap }: { text: string; values: string[]; 
 function NumberField({ value, onChange, ...p }: { value: number | null; onChange: (n: number | null) => void; placeholder?: string; 'aria-label'?: string; className?: string }) {
   const [text, setText] = useState(value === null ? '' : String(value))
   return (
-    <input {...p} className={`field ${p.className ?? ''}`} inputMode="decimal" value={text} onChange={(e) => {
+    <input {...p} className={`input ${p.className ?? ''}`} inputMode="decimal" value={text} onChange={(e) => {
       const t = e.target.value.replace(',', '.')
       if (!/^\d*\.?\d*$/.test(t)) return
       setText(t)
@@ -264,22 +271,20 @@ function StepEditor({ step, number, handle, ingredients, onChange, onRemove }: {
     el.focus()
   }
   return (
-    <div className="space-y-3 rounded-2xl bg-surface p-3 pl-0 shadow-card" data-step-editor={number}>
-      <div className="flex items-center gap-1">{handle}<p className="flex-1 font-bold">Step {number}</p><IconButton label={`Remove step ${number}`} className="text-muted" onClick={onRemove}><X size={20} /></IconButton></div>
-      <div className="space-y-3 pl-3">
-        <textarea ref={area} dir="auto" className="field field-sizing-content min-h-24" aria-label={`Step ${number} text`} placeholder="What to do. Tap an ingredient below to insert it." value={step.text} onChange={type} />
-        {ingredients.length > 0 && (
-          <div className="no-scrollbar -mr-3 flex gap-2 overflow-x-auto pr-3" role="group" aria-label={`Insert ingredient into step ${number}`}>
-            {ingredients.map((i) => (
-              // Keeps the keyboard open and the cursor where it is.
-              <Chip key={i.id} on={false} className="bg-accent-soft! text-accent!" onPointerDown={(e) => e.preventDefault()} onClick={() => insert(i.id)}><Plus size={16} /><Bdi>{i.name}</Bdi></Chip>
-            ))}
-          </div>
-        )}
-        {/\{i\d+\}/.test(step.text) && <p className="rounded-xl bg-surface-2 px-3 py-2"><span className="text-sm text-muted">Shows as: </span><StepText text={step.text} ingredients={ingredients} factor={1} /></p>}
-        <div className="flex items-center gap-3 text-muted"><Timer size={21} className="shrink-0" />Timer
-          <NumberField className="w-24!" aria-label={`Timer for step ${number} in minutes`} placeholder="none" value={step.timerMinutes} onChange={(n) => onChange({ timerMinutes: n })} />minutes</div>
-      </div>
+    <div className="rounded-xl bg-surface pb-1" data-step-editor={number}>
+      <div className="flex items-center pr-1"><RemoveButton label={`Remove step ${number}`} onClick={onRemove} /><p className="flex-1 font-semibold">Step {number}</p>{handle}</div>
+      <textarea ref={area} dir="auto" className="input min-h-12 px-4 pb-3" aria-label={`Step ${number} text`} placeholder="What to do. Tap an ingredient below to insert it." value={step.text} onChange={type} />
+      {ingredients.length > 0 && (
+        <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-1" role="group" aria-label={`Insert ingredient into step ${number}`}>
+          {ingredients.map((i) => (
+            // Keeps the keyboard open and the cursor where it is.
+            <Chip key={i.id} className="text-accent" onPointerDown={(e) => e.preventDefault()} onClick={() => insert(i.id)}><Bdi>{i.name}</Bdi></Chip>
+          ))}
+        </div>
+      )}
+      {/\{i\d+\}/.test(step.text) && <p className="px-4 pt-3 pb-1 text-sub text-muted">Shows as: <StepText text={step.text} ingredients={ingredients} factor={1} /></p>}
+      <label className="row"><span className="flex-1">Timer</span>
+        <NumberField className="w-16! flex-none text-right! text-accent" aria-label={`Timer for step ${number} in minutes`} placeholder="none" value={step.timerMinutes} onChange={(n) => onChange({ timerMinutes: n })} /><span className="text-muted">minutes</span></label>
     </div>
   )
 }

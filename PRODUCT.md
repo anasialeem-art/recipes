@@ -30,7 +30,7 @@ A list of dishes to cook through, not a feed of other people's recipes. Every di
 - Offline after the first load. All fonts and assets are bundled. No server, login or analytics.
 - 4 groups (Basics, Proteins, Full meals, Extras), 16 titles, 163 dishes.
 - Bottom bar: Home, Search, Favorites, Progress.
-- Groups are big tiles on Home. Dish cards show photo, name, time and status.
+- Groups are big tiles on Home. Dish rows show name, time and status. A photo the owner adds appears only on the dish page and in its cook log.
 - Metric units only, never cups.
 - Function, stored data and copy stay as they are when the look changes.
 
@@ -40,6 +40,7 @@ A list of dishes to cook through, not a feed of other people's recipes. Every di
 - Everything is aligned left, Arabic names too.
 - No em dashes in UI text.
 - Light and dark mode.
+- It should look as if Apple had made it: professional, quiet, precise. No graphics, no pictures, no patterns and no decoration. The owner's words, and they are binding.
 
 ## Evidence on Hand
 

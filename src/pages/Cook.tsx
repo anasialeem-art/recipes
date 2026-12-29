@@ -1,9 +1,9 @@
-import { Check, ChevronLeft, ChevronRight, ListChecks, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { IngredientList, LinkedRecipe, StepText } from '../components/Recipe'
 import { Sheet } from '../components/Sheet'
 import { StepTimer, TimerStrip } from '../components/Timers'
-import { Bdi, IconButton, NotFound } from '../components/ui'
+import { Bdi, NotFound } from '../components/ui'
 import { currentStep, moveStep, openSession, toggleChecked, useSessions } from '../lib/cooking'
 import { useData } from '../lib/data'
 import { back, navigate } from '../lib/router'
@@ -33,37 +33,39 @@ export function CookPage({ id, servings }: { id: string; servings?: number }) {
   const toggle = (key: string) => toggleChecked(id, key)
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
+    <div className="flex h-dvh flex-col overflow-hidden bg-surface dark:bg-bg">
       <header className="pt-safe">
-        <div className="flex min-h-14 items-center gap-1 px-2">
-          <IconButton label="Leave cook mode" onClick={() => back(`/dish/${id}`)}><X /></IconButton>
-          <p className="min-w-0 flex-1 truncate font-semibold"><Bdi>{dish!.name}</Bdi></p>
-          <p className="pr-3 text-muted tabular-nums">{index + 1} of {total}</p>
+        <div className="relative flex min-h-13 items-center px-1">
+          <button type="button" aria-label="Leave cook mode" onClick={() => back(`/dish/${id}`)} className="tap-text grid size-13 place-items-center">
+            <span className="grid size-8 place-items-center rounded-full bg-fill text-muted"><X size={18} strokeWidth={2.6} /></span>
+          </button>
+          <p className="min-w-0 flex-1 truncate text-center font-semibold"><Bdi>{dish!.name}</Bdi></p>
+          <p className="min-w-13 pr-3 text-right text-sub text-muted tabular-nums">{index + 1} of {total}</p>
         </div>
-        <div className="h-1.5 bg-surface-2"><div className="h-full bg-accent transition-[width]" style={{ width: `${((index + 1) / total) * 100}%` }} /></div>
+        <div className="mx-4 h-1 overflow-hidden rounded-full bg-fill"><div className="bar-fill h-full bg-accent-fill" style={{ transform: `scaleX(${(index + 1) / total})` }} /></div>
         <TimerStrip />
-        {!awake && <p className="bg-gold-soft px-4 py-2 text-sm">The screen may turn off. Battery saver can prevent this app from keeping it on.</p>}
+        {!awake && <p className="px-4 pt-2 text-note text-muted">The screen may turn off. Battery saver can prevent this app from keeping it on.</p>}
       </header>
 
-      <main ref={text} className="flex-1 overflow-y-auto px-5 py-6" aria-live="polite">
-        <h1 className="pb-3 text-lg font-bold text-muted">Step {index + 1}</h1>
-        <p className="text-[27px] leading-[1.45]"><StepText text={step.text} ingredients={dish!.ingredients} factor={factor} /></p>
+      <main ref={text} className="flex-1 overflow-y-auto px-4 pt-6 pb-4" aria-live="polite">
+        <h1 className="pb-2 font-semibold text-muted">Step {index + 1}</h1>
+        <p className="text-cook"><StepText text={step.text} ingredients={dish!.ingredients} factor={factor} /></p>
         <div className="pt-6"><StepTimer key={step.id} dish={dish!} step={step} index={index} /></div>
       </main>
 
-      <div className="space-y-3 px-3 pt-2 pb-[calc(12px+env(safe-area-inset-bottom))]">
-        <button type="button" onClick={() => setList(true)} className="btn press min-h-14 w-full bg-surface-2"><ListChecks size={22} />Ingredients for {formatServings(session.servings)}</button>
-        <div className="flex gap-3">
-          <button type="button" disabled={index === 0} onClick={() => moveStep(dish!, -1)} className="btn press min-h-28 flex-1 rounded-3xl bg-surface-2 text-xl disabled:opacity-35"><ChevronLeft size={30} />Back</button>
+      <div className="space-y-2.5 px-4 pt-2 pb-[calc(16px+env(safe-area-inset-bottom))]">
+        <button type="button" onClick={() => setList(true)} className="btn min-h-13 w-full bg-fill font-medium">Ingredients for {formatServings(session.servings)}</button>
+        <div className="flex gap-2.5">
+          <button type="button" disabled={index === 0} onClick={() => moveStep(dish!, -1)} className="btn min-h-26 flex-1 rounded-[20px] bg-fill text-title disabled:opacity-35">Back</button>
           {last
-            ? <button type="button" onClick={() => navigate(`/finish/${id}`, { replace: true })} className="btn press min-h-28 flex-2 rounded-3xl bg-accent text-xl text-on-accent"><Check size={30} />Finish</button>
-            : <button type="button" onClick={() => moveStep(dish!, 1)} className="btn press min-h-28 flex-2 rounded-3xl bg-accent text-xl text-on-accent">Next<ChevronRight size={30} /></button>}
+            ? <button type="button" onClick={() => navigate(`/finish/${id}`, { replace: true })} className="btn min-h-26 flex-2 rounded-[20px] bg-accent-fill text-title text-on-accent">Finish</button>
+            : <button type="button" onClick={() => moveStep(dish!, 1)} className="btn min-h-26 flex-2 rounded-[20px] bg-accent-fill text-title text-on-accent">Next</button>}
         </div>
       </div>
 
       <Sheet open={list} onClose={() => setList(false)} title="Ingredients">
-        <div className="space-y-4 text-lg">
-          {dish!.ingredients.length ? <IngredientList dishId={id} ingredients={dish!.ingredients} factor={factor} checked={session.checked} onToggle={toggle} /> : <p className="text-muted">No ingredients listed.</p>}
+        <div className="space-y-5">
+          {dish!.ingredients.length ? <IngredientList dishId={id} ingredients={dish!.ingredients} factor={factor} checked={session.checked} onToggle={toggle} /> : <p className="px-4 text-muted">No ingredients listed.</p>}
           {dish!.components.map((c) => <LinkedRecipe key={c.dishId} link={c} parent={dish!} parentServings={session.servings} checked={session.checked} onToggle={toggle} />)}
         </div>
       </Sheet>
