@@ -44,7 +44,7 @@ A list of dishes to cook through, not a feed of other people's recipes. Every di
 ## Evidence on Hand
 
 - `src/data/dishes.json`: the real dish names. `creme-caramel` is the only complete recipe.
-- No photos exist yet. Expect some dishes to get one over time, so a dish without a photo must look finished, not empty.
+- No photos exist, and the owner does not need pictures. The design works with text alone and leaves no empty space for a missing photo. Adding a photo stays possible.
 
 ## Product Principles
 
